@@ -18,9 +18,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 input,textarea{font-family:inherit;font-size:max(16px,1rem);color:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.titik:focus-visible{outline:3px solid #ea580c;outline-offset:2px}
 .layar{min-height:100vh;display:flex;flex-direction:column}
-.kepala-login{display:flex;align-items:center;gap:.75rem;padding:1rem}
-.logo{height:5rem;width:auto;max-width:11rem;object-fit:contain}
-.nama-bimbel{font-weight:900;font-size:1.5rem;color:var(--biru-tua)}
+.kepala-login{display:flex;align-items:center;gap:.6rem;padding:.35rem 1rem}
+.logo{height:2.75rem;width:auto;max-width:8rem;object-fit:contain}
+.nama-bimbel{font-weight:900;font-size:1.15rem;color:var(--biru-tua)}
 .utama-login{flex:1;display:grid;gap:1.5rem;align-items:center;padding:0 1rem 1.5rem}
 .hero{order:2;width:100%;height:auto;max-height:78vh}
 .kartu-masuk{order:1;border-top:8px solid var(--emas)!important;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
@@ -28,11 +28,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.titik:focus-vis
 .judul-login{font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:900;line-height:1.1;color:var(--hijau-tua)}
 .judul-login span{color:var(--biru)}
 footer{text-align:center;padding:1rem;background:var(--hijau-tua);color:#fff;font-weight:800}
-.atas{position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid var(--emas);box-shadow:0 2px 10px rgba(6,78,59,.1);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem .75rem}
-.atas img{height:2.75rem;width:auto;max-width:8rem}
+.atas{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--emas);box-shadow:0 2px 10px rgba(6,78,59,.1);display:flex;align-items:center;gap:.5rem;padding:.2rem .75rem}
+.atas img{height:2rem;width:auto;max-width:6rem}
+.atas .nama-bimbel{font-size:1rem!important;white-space:nowrap}
+.atas .tombol.kecil{min-height:2.25rem;padding:.15rem .7rem;font-size:.85rem;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .nama-atas{margin-left:auto;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14rem}
 .aksi-atas{display:flex;gap:.5rem}
-@media(max-width:640px){.aksi-atas{width:100%}.aksi-atas .tombol{flex:1}.nama-atas{max-width:9rem}}
+@media(max-width:640px){.atas .nama-bimbel,.nama-atas,.panjang{display:none}.aksi-atas{margin-left:auto}}
 #isi{flex:1;width:100%;padding:1rem;display:flex;flex-direction:column;gap:1.25rem}
 @media(min-width:1024px){#isi{padding:1.5rem 2rem}}
 .kartu{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:1.25rem;box-shadow:0 10px 26px -16px rgba(6,78,59,.45)}
@@ -158,7 +160,7 @@ footer{text-align:center;padding:1rem;background:var(--hijau-tua);color:#fff;fon
     <span id="namaAtas" class="nama-atas"></span>
     <div class="aksi-atas">
       <button type="button" class="tombol putih kecil" onclick="keluar()">Ganti Siswa</button>
-      <button type="button" id="tombolKembali" class="tombol hijau kecil sembunyi" onclick="keBeranda()">← Kembali ke Daftar Topik</button>
+      <button type="button" id="tombolKembali" class="tombol hijau kecil sembunyi" onclick="keBeranda()">← Kembali<span class="panjang"> ke Daftar Topik</span></button>
     </div>
   </header>
   <main id="isi"></main>
@@ -442,6 +444,14 @@ function petaLetak(){
   return laut(1000,440) + daratan(['hijau','hijau','hijau']) + g(0,Y(6),1000,Y(6)) + g(0,Y(-11),1000,Y(-11)) + g(X(95),0,X(95),440) + g(X(141),0,X(141),440) + g(0,Y(0),1000,Y(0)) +
     tulisan(90,Y(6)-6,'6° LU',15) + tulisan(90,Y(-11)-6,'11° LS',15) + tulisan(X(95)+32,430,'95° BT',15) + tulisan(X(141)-34,430,'141° BT',15) + tulisan(970,Y(0)-6,'0°',15);
 }
+function petaWaktu(){
+  const batas = p => `<path d="${jalur(p,false)}" fill="none" stroke="#06283d" stroke-width="9" stroke-linecap="round"/><path d="${jalur(p,false)}" fill="none" stroke="#fde047" stroke-width="4.5" stroke-dasharray="13 7"/>`;
+  return laut(1000,440) + daratan(['hijau','hijau','hijau']) +
+    batas('114.8,2.1 114.4,1.2 114.3,0.6 114.8,0 115.5,-1 115.3,-1.8 114.6,-2.5 114.2,-3.4 113.9,-5 114.55,-7.6 114.5,-8.4 114.4,-11') +
+    batas('126.3,5 126,2 125.2,-0.5 124.8,-3 125.5,-6 127.7,-8 128,-11') +
+    tulisan(X(104),415,'WIB (UTC+7)',19) + tulisan(X(120),415,'WITA (UTC+8)',19) + tulisan(X(135),415,'WIT (UTC+9)',19) +
+    tulisan(X(114.6),26,'Batas WIB–WITA',15,'#fde047') + tulisan(X(126.3),48,'Batas WITA–WIT',15,'#fde047');
+}
 function petaZona(){
   return laut(1000,440) + daratan(['hijau','emas','jingga']) + tulisan(260,425,'BARAT: ASIATIS') + tulisan(590,425,'TENGAH: PERALIHAN') + tulisan(875,425,'TIMUR: AUSTRALIS');
 }
@@ -474,7 +484,7 @@ function petaHasil(){ return laut(1000,440) + daratan(['hijau','tua','hijau']); 
 const ADEGAN = [
 [{n:'Geografis',latar:petaLetak,titik:[S('Benua Asia','globe',330,45,'Di sebelah utara Indonesia terdapat Benua Asia.'),S('Benua Australia','globe',800,392,'Di sebelah tenggara Indonesia terdapat Benua Australia.'),S('Samudra Hindia','air',150,300,'Samudra Hindia berada di sebelah barat dan selatan Indonesia.'),S('Samudra Pasifik','air',830,45,'Samudra Pasifik berada di sebelah timur laut Indonesia.')]},
  {n:'Astronomis',latar:petaLetak,titik:[S('6° LU','peta',500,Y(6),'Batas paling utara wilayah Indonesia sekitar 6 derajat Lintang Utara.'),S('11° LS','peta',500,Y(-11)-10,'Batas paling selatan sekitar 11 derajat Lintang Selatan.',24),S('95° BT','peta',X(95),230,'Batas paling barat sekitar 95 derajat Bujur Timur.'),S('141° BT','peta',X(141),230,'Batas paling timur sekitar 141 derajat Bujur Timur.')]},
- {n:'Zona Waktu',latar:petaLetak,titik:[S('WIB','matahari',X(105),Y(-1),'Waktu Indonesia Barat (UTC+7): Sumatra, Jawa, Kalimantan Barat, dan Kalimantan Tengah.'),S('WITA','matahari',X(119),Y(-4),'Waktu Indonesia Tengah (UTC+8): Kalimantan Timur, Selatan, dan Utara, Sulawesi, Bali, dan Nusa Tenggara. Satu jam lebih cepat dari WIB.'),S('WIT','matahari',X(136),Y(-4),'Waktu Indonesia Timur (UTC+9): Maluku dan Papua. Dua jam lebih cepat dari WIB.')]}],
+ {n:'Zona Waktu',latar:petaWaktu,titik:[S('WIB','matahari',X(105),Y(-1),'Waktu Indonesia Barat (UTC+7): Sumatra, Jawa, Kalimantan Barat, dan Kalimantan Tengah.'),S('WITA','matahari',X(119),Y(-4),'Waktu Indonesia Tengah (UTC+8): Kalimantan Timur, Selatan, dan Utara, Sulawesi, Bali, dan Nusa Tenggara. Satu jam lebih cepat dari WIB.'),S('WIT','matahari',X(136),Y(-4),'Waktu Indonesia Timur (UTC+9): Maluku dan Papua. Dua jam lebih cepat dari WIB.')]}],
 [{n:'Maritim dan Agraris',latar:pemandanganMaritimAgraris,titik:[S('Nelayan','kapal',110,200,'Nelayan menangkap ikan dengan kapal. Ini pekerjaan khas negara maritim.',42),S('Ikan Laut','ikan',310,300,'Laut Indonesia menghasilkan tuna, tongkol, udang, dan banyak hasil laut lain.',38),S('Garam','garam',170,375,'Garam dibuat dari air laut yang diuapkan sinar matahari, misalnya di Madura.',34),S('Sawah','padi',600,265,'Padi ditanam di sawah. Beras adalah makanan pokok sebagian besar penduduk.',38),S('Perkebunan','sawit',800,330,'Kebun sawit, kopi, teh, dan karet adalah contoh usaha agraris.',38),S('Gunung Api','gunung',890,190,'Abu gunung api lama-kelamaan membuat tanah subur.',34)]}],
 [{n:'Persebaran Flora',latar:petaZona,titik:[S('Rafflesia','rafflesia',X(102),Y(-3),'ASIATIS. Rafflesia arnoldii ditemukan di Sumatra, terutama Bengkulu. Bunganya sangat besar.'),S('Hutan Meranti','pohon',X(113.5),Y(0),'ASIATIS. Kalimantan memiliki hutan hujan tropis lebat dengan pohon meranti.'),S('Eboni','pohon',X(120.5),Y(-2),'PERALIHAN. Eboni atau kayu hitam adalah tumbuhan khas Sulawesi.'),S('Cendana','pohon',X(123),Y(-9.5),'PERALIHAN. Cendana yang harum tumbuh di Nusa Tenggara Timur.'),S('Anggrek Papua','anggrek',X(133),Y(-2),'AUSTRALIS. Papua kaya akan jenis anggrek hutan.'),S('Matoa','pohon',X(139),Y(-5),'AUSTRALIS. Matoa adalah pohon buah khas Papua.')]}],
 [{n:'Persebaran Fauna',latar:petaGaris,titik:[S('Gajah Sumatra','gajah',X(101),Y(0),'ASIATIS. Hewan menyusui besar yang hidup di hutan Sumatra, di barat Garis Wallace.'),S('Badak Jawa','anoa',X(106),Y(-7),'ASIATIS. Badak bercula satu yang dilindungi di Taman Nasional Ujung Kulon.'),S('Anoa','anoa',X(121.5),Y(-2),'PERALIHAN. Anoa mirip kerbau kecil dan hanya hidup di Sulawesi.'),S('Komodo','komodo',X(120),Y(-8.6),'PERALIHAN. Kadal raksasa di Pulau Komodo, Rinca, dan sekitarnya.'),S('Cenderawasih','cenderawasih',X(136),Y(-3),'AUSTRALIS. Burung surga dari Papua dengan bulu yang sangat indah.')]}],
