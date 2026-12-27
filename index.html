@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Digital IPAS Kelas 5 - Indonesiaku Kaya Raya | S.R.L Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{--hijau:#047857;--hijau-tua:#064e3b;--biru:#0369a1;--biru-tua:#0c4a6e;--emas:#fbbf24;--latar:#F8FAFC;--teks:#0f2a2e;--garis:#dbe7e4;--radius:20px}
+html{font-size:clamp(15px,12px + .4vw,27px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+h1,h2,h3,p{margin:0}
+.sembunyi{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+input,textarea{font-family:inherit;font-size:max(16px,1rem);color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.titik:focus-visible{outline:3px solid #ea580c;outline-offset:2px}
+.layar{min-height:100vh;display:flex;flex-direction:column}
+.kepala-login{display:flex;align-items:center;gap:.75rem;padding:1rem}
+.logo{height:5rem;width:auto;max-width:11rem;object-fit:contain}
+.nama-bimbel{font-weight:900;font-size:1.5rem;color:var(--biru-tua)}
+.utama-login{flex:1;display:grid;gap:1.5rem;align-items:center;padding:0 1rem 1.5rem}
+.hero{order:2;width:100%;height:auto;max-height:78vh}
+.kartu-masuk{order:1;border-top:8px solid var(--emas)!important;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+@media(min-width:1024px){.utama-login{grid-template-columns:3fr 2fr;padding:0 2rem 1.5rem}.hero{order:1}.kartu-masuk{order:2;align-self:stretch}}
+.judul-login{font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:900;line-height:1.1;color:var(--hijau-tua)}
+.judul-login span{color:var(--biru)}
+footer{text-align:center;padding:1rem;background:var(--hijau-tua);color:#fff;font-weight:800}
+.atas{position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid var(--emas);box-shadow:0 2px 10px rgba(6,78,59,.1);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem .75rem}
+.atas img{height:2.75rem;width:auto;max-width:8rem}
+.nama-atas{margin-left:auto;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14rem}
+.aksi-atas{display:flex;gap:.5rem}
+@media(max-width:640px){.aksi-atas{width:100%}.aksi-atas .tombol{flex:1}.nama-atas{max-width:9rem}}
+#isi{flex:1;width:100%;padding:1rem;display:flex;flex-direction:column;gap:1.25rem}
+@media(min-width:1024px){#isi{padding:1.5rem 2rem}}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:1.25rem;box-shadow:0 10px 26px -16px rgba(6,78,59,.45)}
+.tombol{border-radius:14px;padding:.75rem 1.25rem;font-weight:900;min-height:3rem;border:2px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .15s,filter .15s}
+.tombol:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.tombol:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.tombol.kecil{min-height:2.75rem;padding:.35rem .8rem;font-size:.9rem}
+.tombol.lebar{width:100%}
+.emas{background:linear-gradient(#fde68a,#f59e0b);color:#422006}
+.hijau{background:var(--hijau);color:#fff}
+.putih{background:#fff;color:var(--hijau-tua);border-color:var(--hijau)}
+.masukan{display:block;width:100%;border:2px solid #b6ccc7;border-radius:14px;padding:.7rem .9rem;background:#fff;font-weight:600}
+.judul-bagian{font-size:1.25rem;font-weight:900;margin-bottom:.75rem;color:var(--hijau-tua)}
+.redup-teks{font-size:.9rem;color:#475569;font-weight:600}
+.sapaan{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;color:#fff;border-radius:var(--radius);padding:1.5rem;background:linear-gradient(120deg,#065f46,#0369a1);border-bottom:8px solid var(--emas)}
+.sapaan h1{font-size:1.9rem;font-weight:900;overflow-wrap:anywhere}
+.statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;flex:1 1 18rem}
+.statistik div{background:#fff;color:var(--teks);border-radius:14px;padding:.6rem .4rem;text-align:center}
+.statistik b{display:block;font-size:1.6rem}.statistik span{font-size:.8rem;font-weight:700}
+.rekap{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.baris-rekap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;text-align:left;padding:.6rem .8rem;border-radius:12px;background:#eef6f4;font-weight:700;font-size:.9rem}
+.baris-rekap:hover{background:#d1fae5}
+.lencana{border-radius:99px;padding:.1rem .7rem;font-weight:900;white-space:nowrap}
+.lencana.lulus{background:#bbf7d0;color:#14532d}.lencana.ulang{background:#fde68a;color:#78350f}.lencana.belum{background:#e2e8f0;color:#475569}
+.daftar-topik{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+@media(min-width:1100px){.daftar-topik{grid-template-columns:repeat(4,1fr)}}
+.kartu-topik{display:flex;flex-direction:column;gap:.4rem;text-align:left;transition:transform .2s,border-color .2s}
+.kartu-topik:hover{transform:translateY(-4px);border-color:var(--hijau)}
+.kartu-topik svg{width:5rem;height:5rem}
+.kartu-topik .nama{font-weight:900;font-size:1.05rem;line-height:1.3}
+.kartu-topik .status{margin-top:auto;font-size:.9rem;font-weight:800;color:#475569}
+.label-topik{font-size:.8rem;font-weight:900;color:var(--biru)}
+.kepala-topik{display:flex;gap:1rem;align-items:center}
+.kepala-topik svg{width:5rem;height:5rem;flex:none}
+.kepala-topik h1{font-size:1.4rem;font-weight:900;line-height:1.25}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.stepper button{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;border:2px solid #b6ccc7;border-radius:14px;padding:.6rem .3rem;font-weight:800;font-size:.9rem;line-height:1.2}
+.stepper button.aktif{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.nomor{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:99px;background:var(--garis);color:var(--teks);align-items:center;justify-content:center}
+#isiTab{display:flex;flex-direction:column;gap:1rem}
+.susun{display:flex;flex-wrap:wrap;gap:1rem}
+.susun>*{flex:1 1 min(100%,17rem);min-width:0}
+.kasus{border-left:8px solid var(--emas)}
+.sorot{background:#ecfdf5;border:2px dashed #34d399;border-radius:14px;padding:.85rem 1rem;font-weight:700}
+.jarak{margin-top:.75rem}
+.poin h3{font-size:1.1rem;font-weight:900;margin-bottom:.25rem;color:var(--biru-tua)}
+.panggung{display:grid;gap:1rem;align-items:start}
+@media(min-width:1024px){.panggung{grid-template-columns:2.2fr 1fr}}
+.bingkai{overflow-x:auto;border-radius:16px}
+.bingkai svg{display:block;width:100%;height:auto;min-width:34rem}
+.titik{cursor:pointer}
+.titik .badan{transition:transform .15s;transform-box:fill-box;transform-origin:center}
+.titik:hover .badan,.titik.dipilih .badan{transform:scale(1.18)}
+.titik.dipilih circle.alas{fill:#fde68a;stroke:#b45309}
+.pilah{display:flex;flex-wrap:wrap;gap:.5rem}
+.pilah button{border:2px solid var(--garis);border-radius:99px;padding:.45rem .9rem;font-weight:800;min-height:2.75rem;background:#fff}
+.pilah button.dipilih{background:#e0f2fe;border-color:var(--biru)}
+.info-titik{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem}
+.info-titik svg{width:7rem;height:7rem}
+.info-titik h3{font-size:1.2rem;font-weight:900}
+.deret-balik{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.balik{perspective:1000px;width:100%;padding:0}
+.dalam{display:grid;transform-style:preserve-3d;transition:transform .5s;height:100%}
+.depan,.belakang{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:1rem;min-height:13rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;font-weight:800;text-align:center}
+.depan{background:linear-gradient(#f0fdfa,#ccfbf1);border:2px solid #5eead4}
+.depan svg{width:6rem;height:6rem}
+.depan small{color:var(--biru)}
+.belakang{background:#fffbeb;border:2px solid #f59e0b;transform:rotateY(180deg)}
+.balik.terbuka .dalam{transform:rotateY(180deg)}
+.baris-atas{display:flex;justify-content:space-between;gap:1rem;font-weight:900;color:var(--hijau-tua)}
+.bar{height:.75rem;background:var(--garis);border-radius:99px;overflow:hidden;margin-top:.5rem}
+.bar div{height:100%;background:linear-gradient(90deg,var(--hijau),var(--biru));transition:width .3s}
+.soal{font-size:1.25rem;font-weight:800;margin:1rem 0}
+.kisi-opsi{display:grid;gap:.75rem}
+@media(min-width:768px){.kisi-opsi{grid-template-columns:1fr 1fr}}
+.opsi{display:flex;gap:.75rem;align-items:center;text-align:left;border:2px solid #b6ccc7;border-radius:16px;padding:.85rem 1rem;background:#fff;font-weight:700;min-height:3.75rem;transition:transform .15s}
+.opsi:not(:disabled):hover{transform:scale(1.02);border-color:var(--biru);background:#f0f9ff}
+.opsi:disabled{cursor:default}
+.huruf{display:inline-flex;width:2.2rem;height:2.2rem;border-radius:10px;background:var(--garis);align-items:center;justify-content:center;font-weight:900;flex:none}
+.opsi.benar{background:#dcfce7;border-color:#16a34a}.opsi.benar .huruf{background:#15803d;color:#fff}
+.opsi.salah{background:#fee2e2;border-color:#dc2626}.opsi.salah .huruf{background:#b91c1c;color:#fff}
+.opsi.redup{opacity:.55}
+.umpan{margin-top:1rem;border-radius:14px;padding:1rem;border-left:8px solid}
+.umpan.benar{background:#f0fdf4;border-color:#16a34a}.umpan.salah{background:#fef2f2;border-color:#dc2626}
+.tengah{text-align:center}
+.skor{width:10rem;height:10rem;margin:1rem auto;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;font-weight:900;background:#fef3c7;border:10px solid var(--emas)}
+.skor.lulus{background:#dcfce7;border-color:#16a34a}
+.deret-tombol{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Gradasi & bayangan yang dipakai bersama oleh semua gambar SVG semi-3D -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<div id="halLogin" class="layar">
+  <header class="kepala-login">
+    <!-- LOGO: logo S.R.L Course sudah ditanam (Base64).
+         Untuk memakai file sendiri, ganti isi src dengan "logo.png" (GitHub Pages) atau link/Base64 (GAS):
+         <img id="logoLogin" class="logo" src="logo.png" alt="Logo S.R.L Course"> -->
+    <img id="logoLogin" class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADiCAMAAABUZ63tAAABgFBMVEWlpaXooaTu2NnjXGNYWFhUa9fV1dXeJi+WpOZPZ7EoKCiVlZVycnJ2j9rV1dWbm5unprIoIB40WKbfO0ORyugUk9lDOzvS0tIqZNhiW1vme4KAe3vqvcEMLNDCwb5FQD580PCFgH4pJX5AP5CAf7S+vsBfgL2ZzJm/wb+/wcH/v//Cwr8AAAD8/f0DounmISoaRLEhO+0cQcccPNMAnOcyKikxM4sgPdz///8YR54nKIXo6OsPOq/P6PQlRNCR1e8aNefY2NhvyOxLuugCAgLlGiO14/PR1+1+fn6qqqonrOY2sufIx8vjFR3Iycm+vr7W1tYkHBzZ8fgKPJam3fE5MzNLRkYULfVrevCyt9bGxsaIiIiKh4e3trdHR5Ta2tokSrNnhrmpqKmVp9ZNZ8+Omcxvhs64trZrZ2esuOm5xeg6Vs6np6dVVZyqqKgrROYyV69ZVlWYlZV5d3aYmJgXFRRmaKZ0d6/EzOzJycm4uLhXV1d3dneGiLimp8tawOmjXL3AAAAAgHRSTlNc/+//Hv+Z////GCpO/xWY6////////2D/////////////////of8FrZUEXAD+/////////////wL///z//v////T///////4CA////f/NBNH///////////+xUP+S/3r//4///////v////9w/////////27/////ebApMf///wSLnMMAAC99SURBVHja7X0JQxvHsnWbCMxucBzHWe72lm+VsEAoKBmNYFgkAQpbkGyDyCVmkVgikGRiYkj46696nZ6ZnkUbFve673sOloXUc6am+tSp6moUflBjPRzaMQwj9zYcDj2smaMHhvOQESFjJxxe/gR0p0YivKtF2FgLhbOfgO4UzucE554e/KcRAgP/BHQHYE6E3xJb/uzx40f4v9ruQ0L6wQANa98egfezH18uMaQRGPknoNs7YOXb4TjDWCJIR86xnX8Cuo0jGw6tEff8OcH55csfPyNI7z0YmoceCK273SA4v1x6+ZIjTRbGDw+F5j0IoIfCw4Q+P3oscMZIE/KxNvgwaB56ELQOEet9tCThDH76MUX65kGQD/SQcH5pHUsvyZJo3D4E8oEeAH2mYcpnP760D0bzjN0HgDTqerpB6bMKZxiMUL/rfqRR14cpjD4vvVQORvPehhPZT0C3EqYMUvqstmdi05Tm7YW7nHyg7qbPN5Q+P1566ToYzdvrckKNujtMcdJn51j6vOcBhC5dDPQoU599cBaEeqOrdVP08OizCulvu16hRl2vPv/48mUApLueUKNup89LLwONpW5XqFG34vxBUp8DIf01I9RdSvNQd9KNwR2L+hxkMN20r0uRRt1Jn9c86DNoeEseSO8MdiXNQ91IN4a96DMsfI9ckP68ixVq1I3FGwxntS/G2miP6z1gJR/rn4D2x/mdF31mVuvivTnNG+4+pLsM6Cyoz170mflhVz7Cke4+moe6DecnXrRO4Oz+lqUuVahRFxdvuInPbHi/qdsUatSN6rOLA2ZVM/5I80KE7CegPdXnl16UAhs89x9uCyYj1F2FNOq62mcXksxS3jBOU2cZgfSSh0INNC/xCWi32meXMIXROhgHsVgsdcKR9rwrRhchjR4Iff6M43wcm5pKxWL97K/eoYvWPbopehDqs0nregFnPGIjHOnPlx4EzUNdUlTQ50XrHgta1xtLTTGkj/0INf2lJ+HugBp1B33+4FVUIGiddihwBqQPgxHqLqnsRV1Bn/u86LOgG5kzCWeMtB6I5nVHehx1w9ZBEqZ8+9iHPmf2LTjPpGISzXvpTfOyn4D2oc8mrTu14jyFyUfq2odQv6Tp8aGPr+ah7qx9dtK6/uSUDeepWCo2E4xQa8MffUVEXUKfH/vQuiMnzgRpk1C7IN0t6XH0kVXRvQC8AYcpySnniBGkj3wI9Y9fd8UGLtTFRQViGYz0qnCeglh8ZsafUJs0L/vvCTRXn3s8kyWEPitxxkATpA81P6TJG/7PR6V5qAvUZz9ad5aciroCjd0HR9rdBfH0+PK/H9BAnzc86LNJ6673kykPoImjlmieZ73pR9zAhT4a3fCmz4LWnUST+1NTrq6DDED6lCPtGfYAoU78ewHtS5+5MzhIRqNRP6AthPpxd9I89FE7b3y95CW8EfocDQK0hVB/1pW6Kfo4tM5LfTaXQaDP0ag70hLQ4KsFodb80uMfheahj0Lr+jy2tC3J9DkaFOgYaEz+CrX28bYVoY9In5d86XM0ONDAqIPSvI/S+Ap9hNpnL/r842NONzKXAudAQGOb7hUK9WMvmgeEev1fHWixpc2P1gF9jjYGdMyiULvRPPL5uZvw//7XBtqn9tmkdSfR6H7DQAPSqZNghPredVPUTfTZpHUHkjk3APRM8EKE+ybU6H5VUao+f/3YR607suIcHGhYEU2kfQsREv+aQC8L+uxT8yXoczNAz0yaJR/ehQj3W2+K7jFMoXRD8w1Teu04N2TRmHxEAumm95oeR/fnnm+8OkIsCbVOH3Dg3JBFz0xeBCXUY/e4rQjdnypqeCxRJq2T6XNzFj0zczEnaN7XnropNL4a+tcC2lcV1URRgQLnRoGOXcz5FiI8vufGV+h+a3LdVFHunt9ElaNBoCfnLuZmghHqe6s3RfdZVPD1kk+y+yDZJqDnJucEzfvWW6E+vx+k0b2ooudenQrMrSkjLjg3DDQZEqH21E2f3AvNQ/dBn/e8aJ1ZKzrghnNzQE/OvQ5G8+6lEAF1DX3Wn7ri3BzQcxex3mCFCPehm6LOb7XKearPnrSuNYueBPKR8SbUjL7fQzsm1Oll8FYLRJ+f7UejbQcarNpU85a8mgRtdLzeFN1TpwIf+twfjbYfaOAek3Mz/YEIdcdpHroXVfRxk7SuVYuew//f71PZez+6Kfp4W61MWnf8U7QzQFO0R7wreyWal3iIQIe8a0UltW7Ax55bBHryVW8wQt3Rc6FQ59xG0FpRf5xbBHpyzqR5H21bEeowfW4o2d0h14EpdSZoven6wwI6wWpFfZPdgXBuGWhA+tQH6ccd3qePOqXybwSidd70uX1Awx8fOT2OOtQn1wikiv75ffSegAZS3R+03nT0oQDtQ59Zc0uc7P4pem9ASzTvo1T2os41+vrat1Y0KM7tAXry1Wvvkg/2qOFChGz3A+1zzIRMnwPj3CaggVBr3oUIHazsRe3fAuTV6Mss3tAawLldQAOhzgTSTZ+0n1Cjtp/StuG11epzk9Y1gHPbgAaadx2MULd9WxHqSKMvvNwsedG6zOX30Y8BtETz3BSYx505aBXda60od8/P7DAn2fAC2o7rVCo15QH03NzcpGJINO9edVN0f8cfmLTu4HsL0Mno5cDxAYyRgUs11qRpROrs7Kz3kI3esxTZJDQj3QAL0HOTFxcEbQfgwQl1ojuBXmZbrR75JbuPfpJxTu4fn5odR98MuBTQJI9EX0H21kx/L4CdMpG2At2rZWBcX5+evLAhbdI8t336dKpt3cCF2mjPg0agWtFfforKFn2sWxthHrgAfRBxDr0/FUu5WHSveFfvnEM3DZS0Ddo2LwFjuVWglxOJ9WzQqq8gqiimzxLOl6cO9E73lUAfR1RDPzSRDgw0IK37IY2XxGDOIyH92RzQ2eVl9usAdsL/+0ZJ0KUwZkkVBfr8PR4c54wCvJNkcKAjkcPYlA/QL5yr4is/3XTpW9LjYz1Q/rmvb8d36UQ+N2r3yy/RDQfbh0LfGC4Ch6yKYv8sgP7+VImdqhA92esCtJ7iSFuBFt3atAsF/fDRTcmCot0GCBAhX6exsvamLfp2d5dGeWt9KMTTgJ5fqV4LJfr89Hs2CH4/yVaqm2tdZr8BoCP93Hm4WLQSaGAlHqELXbj3AniO5fAu+5Zb72ASuSv3O/Iqr230vcOW7SG3wIJAkoSPflRKNSWyDlqAjprr4NHl/v7AqVvNPwb67Fq4lt7e4yPzWdC4SbsArSuBnnzFxTwnzaOsYyxIsnadJuxIuVOiOaB3HKZjbHwZ8vL6cA/GnEjzvTnviF4nA/3TgPjo90kStXBm8UaxWSgpfMHRXzCsZ/2ml041AzQmeR9UVdt0j0uwU0bWyXbrukaWzvXGgV4O3/J5Fis9kmHv3XgjvWZjeCb7Rw6L/knY1MFP1FkkmZ1mFAGL6TuOYikSFPJd9iPeQGcmJ12B/vLGuQ+BPoEbwboSUouu131dOnIz6A/MiiPFq3y1XjGEWZ9DBiXhnpLdsLg93sh5KLysAPrAXnCQZDauXXoBfRxj7QU1DvRUs0D/Uxxi9KONQ98E0++oj9biBvkdD8eKXO4TInPMGZFKpBCPj4/HC/UKu64PHq46S7eqaCzkklvsKIAWD7/ANckc8VPnhk6z6esxb22csa6GbkDPeQCdtTSgXcICI75MbSioTkp9bDHu56aRy29jgKAMtFIp1XJxMjbj+TopDI1s9A27Qr1Mqxrpsygl8RPhIBYdTR4pa2rUQPNS0ZEWgMYJQrl8m5oGdH4cCpznID0x8lVs0h4rGHKxS0BLy5cB6frzWp0AnQfDjpepC9F2XFdF9jBgpOXq44SPj+ZAAzyZk5GB/agH0KxZd+zMbCrtBfS1J9CJbELaZ8oeQRRUI+XlWMZVAf852CDQy+Fh+LXSZrxqRHKFza/iYoznc8yL9t24ZCHW6Zk1jx5b8kJKoE3WITZVXB4P7DvlUhXQKbEYqlnHWUCg5b6dP1Kl4ElQNYnnk0qLVepUG3QdFGitHt8s5CJGfdMEOh/Pc3ZtAIKjWaXfIQ/To6/5XpxEWA109NLk0Qd821vSbfubHWixFmZmlIthcKDBfTCkP2OBymhjrftKi2WaLEiEmgJa+2thM18ycmPPJajHy5FchV7Bhov/EJRFEnUT4d+dQJu+A+AaSHpvrXAAfSIiQ2UILoA+9QVabIPkkUciIM6UslQYzp56hwfQlXytBO65lqtUynFpPNLi1UeMVQ+p/AfMc41Zvaj7UQId/f5aiofeeG8WMoE+xEALxxE58wH6xB9oHAizKQc/DpExrEiN4TzsSVS8gL4CBp2Pb9aNWrFWMI26EClvxss5BrXKqLOsklTaAawGWnYe2H9ceuwzFFvpqU8+kMIXpXp3pjUANNk7RitKg+K8zPKjReqfYQ/uerg5oLVKdRPDC466Uh6r5TnUm6VH4/CfIvMfQ2qkz/v6kGTuLkAnbTrpwb5rKkuQDAA6diakjlOXnGGDQOMp3+719e0GPeRimeX764uFIDi78WjyUBhGqfycYFsxquXSP+IM6oKRx3iXTTfsHin6AA02/cYqevYmfYHujR0LvSsjRFI70KnGgA6bTs67DosGECG2Dpo4Z5vRo2kD7WK8XqsVqxjUulbMF/9aJmw6Hh/Dr+U3xyol9wM41iE1kwj7Ax1N2nJZB0k/oE/MpwDj3C6gw9n1Ub+UVIK5Ga7q1BcJCwtwJCjyiuDLV1fx54U8BrWQyz3/W+lRlRj1c2rnhbHxYiTgiXbuQEN2dsQC9Ykf0NJb5ZRhy0AHKvs+P78l9YU71D9TkWPXP8BxE5UYQawydwFg1yLFzbJRyUtUr1K4qvIgO9Q00BjqI1n7Pg0ItHYck3HuPNDrJJuiveUEtrh4RTjBbgDi7SqTDtN55uqgKW3ixW+zqhmFeM34hvkPeKUI7O95jvVyCTUPNF4UD7y8hwpo7QDcRirWYaAhwb2+bE0h4chxj/K6xRIN2IeaLzdYJpFcrlqslEqVWhnQzo/nS5Ea9iGC6n31j3HAvELTEd7ewwdorJBK/ONQIfzHUhacM6SmIxYA6P4WgM5a8tyIf/kHGqcsViKBc+XIHRnwPtrzK7DZ6ldfFWhUWI9o1auiVuQBeZV6EIZ0ogmgQdfY5/VK/abz8AcaAkJcp+QBtN460KCvI0L5zIc8V2IfW1pcrPsJHMGAxu6+Np6Xg0Js1JXN55JRm0jvNA709/tPfzl4luFqtFQjc6mQSfcVK+FMR4HmDbewyJSl9UHaVZUFvVc0UNkJ6OVR2NN3aIW4dWyWNWLUdSfSnrdWBfT+G80q+0czLtlZCjT3BbrpPVKdBNqUEvbwz4RnxPNshcgvkp/Wgtase9V14MgnZwMajLoSqV0VjFLegfQ7D5KjBFqzy/4jLr1orEAfZkR0E/Pg0ZmWgRYJam0oSxfC8hWbRGHximavgtIW5JUNwx9asSONjTqXj5e0qmzU2HNpIfecmQro7zM2VJMDLj0zaUKFm+iZ+Alr/m61dy0DzVIY9QoR1RHlGUyOr1LCAbW92daLHJcZiXEgHQdPXV0sAq+WXjK8BXMV0D8xweI66gB6RAV0RmgdvZqZ1rJqSqmZdgGdoItfhVBlRLLlucUa/cj64mKxwXpT5Jt3xFGLw6iL8F1VrSR5lK+808BKoA+sKcN9s75OFIXR6nQC9H5GmLEpmRLywbv8kzEJ/0cqkVoDeplWuOUIzhqJ37QrJu8AsavS5NF6W8p2EwlaPBAZKxfydvcBjjpvGBL7IDfeVZJVAj1g3XefNBdD+sL+/v7l2eFhigIdzUg5QrNA7GSK8Wko9kjhd8/NKYGem7RWpHsDza5dY6sPcdAFthDmFhfjGlkIE22qj84yOfyvxXLVjnShp4TXwLJAGt/tDddGDGoeLYA9xszDLAmjBTT717T2/CxJCztMoKdkpE8x+ZiJpTLk3VAgxoAVQL8iRf8XFy965ZolH6BpkF0gVPl8mPgLthBq8UXiqqF8OtSuQvQESYfDZ9ac7iOfy+WvipF/cKSfa17HUfmlsnB5fsSWq2U0Q2cnC8WuTaBj5hkVcFt68UkKLJ7JgO/ATjrGqz4i1/0nJ9eZjGarlPYEmkWBZaKB9oU1EqCUOOEgrrqBhTBAIfo6TVsadtdBOZ1WWPwmUhznKS6WR0w0EBlmlPWhvCJMZ2EiBZrXi9FUlpkEB+9BgNbYz5ME537VRwcFOkEddCVOqTJ10HWxEDbsoINU/NOyVFsoyNxHDccunHxs0hV5Q50KcgH6qaaAQ+Nxoc4qHpVAT4lOjbC/wgS6nwF9HWkJaFytaZB1x6DkK1+IaGwhJA76Q4MbXFCAQusIrT1QIF3XysBzvtmkQFeK7klkt1TWgO6sLBcBTIZpeQqgYxjpE87wpmIOoE9bAJrtZi8QDzFE2fSVwSNv4kKMwQb3i6NwQKQjj6rxcbubhtgFI03i8c1ihdJMZf22q6hkS2VZ0oYZFrxQ2hGzWDSvOMjA32ZiJtAjsQsC9EnzQLNmffUqPULVkB10nkpJ4KCXO7Ari8mwpXJ80xElRr4CpKvjAHpxbJOH4okGZNLkwBvTqjMHUnkjoxnH7Jy95AEsmLquaRxofI7hKdM7AGid3YVWLZoxu1KePp87xEGzVHR5kUocbxveGYeCbdRk5SVGsWDFGmy6p3o1BhWnAHR9nK6ImqLCwSuVldwfOB7B+znfD1gLlS4vz84uL/fFsZEpMs5SMXEEe0rSlc56e+H/UnMkMoyNnPSLMTIy8pqMQPSOPsJanjpo6kQKIlJZNMj6uN6RfYawhXCPr1q5Iq71MJ3IZtUoXJUMXH9Q5aF4zunAvIX/pHqLMn9NPqAT702WjlE2xf8ZMxAnTY1jc3OvXtGds/yHV0ECluXwEL7WcpE4aPJzkTFo7KCJ3w413rcNBW1NHOoTBMGoFOvVwt8KMJ5j72E83zSgIrJMKCCr9ltuNMPS3Kb71IxUbZBK4RNv+F7wC9EKdrKREDxBVcsKc9CY2RlcSgIHXaC+cblTO2cxkbjBtYtGTuDdAzmuYrFcgFImUGm5wrRZp+nKROeBpsLdlNh8jzUlDLatu0FjQC9Tx1EwiL0QZsdrhYBBE+6x08zW5cBblLOjJFgqbT4vVMv1er3M0lt5zDdym19FqrJiutYQ0E6vYXklGZXcBcWU/QdgTfETOmOmYipjiz2Gss+BGmhapBUp10iMTZoIlCUHXfNRg9uxFzyRJeE4ETc2NzfHLZFL6aqm5eVY3E5/PFhH9OnA8fGA3NgAVsfe494BxvP291Pwv2RMXhHZfwi8h8e9WOvAYKcOYcU7PItxXQlgvuh9/Ro0jjl/oLMYv2XiLErEcSBSr1XiEscVCwlRU32AUCPVI9h3aH+LO8PxzVLtKpcbZ0SkqHi8XHl0dITHyqcsUIHSA8rUMkcYarzbQtO0U1asewY/Q8EdHP+BXzxM9Wu0wgMfxM67JGRGZpiw1HtCXtJOFPvBrUAn2FbJd8Jx7BDHocVLQuu/aiYkbBzobJbc4ZxK9ogb9bjG3fTfNLIwJ4JEhk8zBFGyQVO/pLsr8OUcHB+QLfWA9Fkv4cQZaT9FJjZ1SOrvNN3UqIlCBVSuXyfxIW/Alhkht9KhSjss+nYUqAS5xDpxHFkSElaZxFFjjsMINddCDDXUkIPqHs8VQBc04JpVyUujQECTst1nxCUPaETup7vceuGFXlrhMQU/ZsyyaAL0NXCNv1Ch9BR6pfTDsak0F3CM93riI1jO5thhCpmLV3SHff+cB9BZslFY66PVLETfRyTrXcmLpDdlHLtNtrVCjbVMIjGiUXUoTDhwiRc1kX+BQDyx7g802XTPNhUCsEfJ/eSlKFUi1Qf6fnQqlTwRhf4CaDiNU2N1NID5WYzE3FpqbhIOcAKFtDcG++rxG0ZeXVzQ3civ5zwK0WkJXOQtvsBajmijfUJXoszuymjecTTaGIVvmhgrOHSPzdqjq1yF3oEqyQH4W3Tyf1kKwHT4KflGJFhoBhEkpRQt+LACzfawZFIkFoeV8Jqq/kDv4LQKCLYvaEsf7JzpDq1rd6Cpa8Yf8JbHCoPk6S0wZldcpFnCZh1HEx1ouO5Rfz5uxXq8VIxrNOGCS1ltzZ8S4X8qhP9nlm2zp7AF/FLSo/exX9H2owzoYxXQtIkEZnnEkZ/MxOYuQPcgi1+G/Duh0pqzb4d1D0sfAxix9fSchC21gkheUY2j+e4/qMnTmPCGgHJ+U/YheaNaNehK+Vd88y1eWgn0pWapnxkYYB6adUahuuhh0g/oKSKT0oxL5jWksi4g/mabWK5pDJ5xdqKxAv2BbmCNINq+9gMtH4obwnGQ6HCs+S5LqInO0HxbjWZU6lLqZbyai9cgFMcl6swqEt5AE9+g7ZtRCts5y5obUDdynPS3aKx08FPIMv1n2KqZv8j0kuELNLboGtF4B88/7CB6kVXJcdSb1Diab14FM9ul3RdK9Vou99fSWLFcYAS6sol3JVImTTZUJ7yApllwXd4lSyFlXpv+5SgQ0FgnFUWSkHKRDnBy6a3kBBrPuo/PmAgepuMgWZXzFpoOoqbavLKNXwa45ALTliivKwPNgwLfMu2GsNcOoEeCAY0Dw0MuQmu9cKQhAVozxdL+Cx+gy1Q7wD2/RoXTZo6D6QqJ+23HtsxbNkZK1lzic3AeOXilUCvZ1Bel63jqaBnRtOvAMTj8cMgTK4dzjGr8xVRLvTZ0Ynm/Ch/YQ1/IJm7EDk/sOCizbqUzLGq2meANKwCs5cfNmHyzTp3H82KlppEyD0+gafbVAnSvVB5Ne0ocBgQ6RdIAvDHNaYxWomdc1VIr0HhVgf3YEU08tsMbjOgtsth7r6V+g6j50z/e0ZnAfi3Tqjcr5UIPbBgv1OoGWTyynvTujWjzw4QPWsvBvAn5Gaheitr5cdJzMew/xUfdz7CIEUKXuVNL5yp/i8YKRw+fMexKeaKxMg4Se28MJj5KJ8esmXbRauZmcXAeYxC2bBarFYssrQSahiT9ov3MMfcdZGsFtW6cMaQ/waroBfQJ7FXGhekXNC8LQL+mK+AFbb/WfxEM6ARbh0J9QuMoNC/ataNlJjisIWLUhhapfBUnnBozj7gBfSe+ydcsBE/tOmgPGpqPBdR1bMYZ6qT3KY3OgOgfpXF5BmLEFC2hdgKdgiqPEyJQx0joch1jmfBTYslzk6f2ho7OxTAvgAZyQfus4g0UNE2402KjUtTaYVi0iKdWxPELpLdwFuDRV2XIID4nFO+ttBf8n0qZ9JQ1NoBWsBAjEj2PKBTwCrZt/TI5BQkW5qSTSRaWUKB1C9C9hNbFmIpHIm9Suds/A8o/EOkRT9fRw8KTHtrAg8UKRnmRxd5aqMW+/6jFBru0vV6lUC7ljNyjUqn4vJCLl7BgWibKzKgP0FEC4ekbkJIzrKaUtCvNvMEgnfKapX1C3K5hz+zBMZVJ2eYhzaR3xH5PyLZabSRmnmaYIa+NeMukBhboMNDry/Cksui3eIVxjrel8y5qtZUxnRMUMsH+rXyhWi9v1mp52JAYLxCgE35AJwcOSNiWOY5yXx3tPdEJQOZOFmhNeq3ResbY0elpPwH65BR+kvaC01+LaKckYKGFuvQ1vf+Fl/APy42GS6E5vaPKWQ7zZ9A4cm1wHK23NQZGvcZWxAKvQsgVihCJFyIyv3MFmvTphuINOWkIjsT6Ei6fSUKj7lRM7OF0dEifIVnDM/KmOSllePHixcXkK89UVpaUJpUWNWK6txuCPgPMlSD9MO+jf3SCHwcCJvANzdeWH8Vz1fHAQCuHNVsrsrJTJFsoZQ+lcgOWnJ2bi11Ye83PzflkwZdJR+YKTQ5u0KC3sMjdc8sUuk2NuuFW7+YiorwG72gulculq4JFlG4UaFW5QUp5nIKt9fzM5MxkoGFxHYh4ZDPqrhDvXGU90Z60oTU6as/RhecbYo65MrSnAdWjaFsMO1JAY9uiHFOfZxgM6PJivaaJCg5YBEusH9pQuFtaz2P/tfvBbNSv8VoIUx24H6D9jwdxAbqPhYBXuLGfVsU4l+n17NyG29LqH7XtPM5wCO0IISZ3VYvYWEdXA40X9DjxylclDbONKyqRGu/CbTo4q22HKdAu9bu8Qu+bHOsEl3gAQBP1WSNuGSDGgBfoZewNhhPLXXc8SIKAevN2jTQnreVL8q7lbgaa9lUzFs1BycYGao/X6MRZWcSuSRYoXuwhJp19CEAPsdI6Otgq+KGNMHfimL3RBE6UGz25oiaVxncz0Ouk2KDIcaZuw0DtPQGuAwdHsh0gm1csn5noYqC/xLMbJSFXleFMtyGv3bTTnDtzFCrN3RehpYq0a7mbgaZqNFU22Lb6t+E249wJoGlAm2PJ8C+73qITRLujpINWgEHPxHD2IZyijMsDNdLBTQk0LrrrIqBpW/Kc6Z43OnFkdWdOUV4jHcauHpk7tOwW/X0ngbZgfXFhP9CQbSB6TTqMrMP/zlnKqs7Zxnr4gQBNSwa/KZllrhToo8unTy/ZgB4RnluyWgP6woKpUPAuxHhxMcKApv1By8w9Q2fxtp832zHXQbP3ELXIrgNJm71h6DDIgYOnp2/6j0ZgJ8UAVqDVgDcA9AzUFcxx3RSKwV5DZXo/pAiurzN04C2hGj8bkbJPGoCX+MGc2fBDARp/LpeYWKljiDWk8Bz69cnBMcO7GaDZrpYY9EcZAXAz/t8Ip4AwF00PL9gIdeT09Q4CHb6lAhPs7UzYylB9h3Z6cHxpOVLBH2hwGaQJXursdf9JJuAXEUGfxoUGPWBjsBPuuaNAj9KMEPRVZnsXsuugOOGxNrYGYwNGT08PfobV+Osnx4fgvqf2AwFNdxqeHfe7Ygzf1IMH/mI8gbWxMegknghlpWftQ2fcswfQ2fX15dY1avT2fBAf8enxMA4OhoaGdhE6f9K3s7Zh2DDPHBCsp/yAJj8e9l/bod3Y2Onbe4IQ2h0eCoUGXVeUPdFxvGX3vLy+nggOdCIcbjkysm5hCQ8SPOnYHbpxuejbIbS3Y8EbsAYXsu8KNPvh7ChjORNwp+986NblSwZDt0Ojo3gio6NDdCq4+Gtjlxx+06L8wPMgQYDG5VDnaKiF4Ci7zK04iwA5cBSGYfEQmrGxttP3Oxpi51GOjiYkwx8cfre3Yb799Bi2G6bcLBo7jd4TGePz3ax87C4/QW3wFiH82PQYmnUqPWtg9k+eiF/JtpQ+Re/UxwshxdYrUg6lNakSZhlgodvzvp0N33VvY2dv95ZdYSiL79D/o58z9K5PgJ0Z2U+qU7OYZvQKYzZ2zm/585RYzmb5XG534TnR/KdyvssPIg01x2pJgRP0R1fYKHLWLvKtE2sNU50EOww4hPb6jKAcg5z+eT7ED/kkfzI/N7zH75R+vB9TbbuXYN7YQwxjOgv65+DQ20amom/soNtAR+yGVS02DU5mnMghh/GbLAzfmuBrYpaic3Pet2E4L0BPb2/PsrGdTutbdrB7PpyHTKyJTRLD5rmxTK/TqGGvIXMa2gdkQYeifHu+45zKlp5Os8lsb6un0nceshhOwOpaETuoRFZkuymDtBwqvU133YWD7SZgMxpEv9ueUH17fmFhdWViYmLaMiYmVlYX5mfTltZV2toeMWxhS+RTQ7yUoX8/lrK5DnZMiLEXkm4R3HKavrTORU/PKueinsoGO88Y7ncimDmz+tPZLX6cU9Yd6HVWhxuZnZ6epbfm1l9hYZ7w9nxNNp8tuK5Vfk0TikH/YQWuUZexfjssY0axZiXvGSj+T0nmzHYHGW8HHb+xuyfPRQeIVzymMsGnsr1lBZv6bP9z7OE7mYUuTK+kuftYdgOaB2/6Akxn+o5tJR30SrhnKVmABu2y+egc4wn/QS9RAltbI7YkDInY57nB+lgx90G2KFPe/N8h6Rkg/Cz0u7QIp58tNDSVO/m+Q/XMW7Z6eICNby1zz6v4e2ZV7gM5ur1FZifIrKZXdHHIrGppSDCnbPOEAPJKwAuTLxFf4ZbJHnYtx60C1GzLzBEnzqnYoc7XEREiEJjfmcds67MLTU1lwQK24DJwgIWTaJNXbuns9BWK3EIk4tjRimy95iOReT6x6Yln7Jt+v2HLOaZMwMGWOS0I31gYbyQNluxzYW7/jAGRLnDjfNAGNXWBBzFmz7S3AZwUmpCt+cZ0GbrrXKbt64UKbKtH69lBw9zA4PghDAT8wcKFXXZrmYViG03TGlTJFSCbXL+1Kn3x9GqafZEgqNIYOt+z+gu1+ciXs0KG42XpAlfF9Rlvb8IWFOmOuwOMMm8B+9Z0hBjm2w+6ibLzw9n3wdpnjlW8Oirwxi+szqdlL5LZ+f2dswxviFPQrTvzI6ap+5CLUGUfjS/kC8sXgpHpwnXunKNhUCaGhoZ30e82Dqc0ZbrE4CV9O63rNo4FJACWqFW6RlmwXtgWUIekpXidHSFxgAtIj+ih7uJGYEd+K3wGueXOidzNzjrJHFu3FxT+jjxkz9K2Q+jhVDs0PHy7Pkxh4P8gzJn97rytsxSyHZ4wa/+yiTvdqoFpdvqvNGX891UgTTJ93WYs2nKx+vbsnfUip6dX5tk7jL0bk/uvswPX4FiQA67Rm54lxIss9fkJ250jEzG/c0tMZVa2gK1tYixOsG0umwFhFR1nV2yPz0Ta1twD2RNQtjtDrHrbPZKiS5/75ADHeQd5xc/vwvwz8+p120Wat5ewnmXrEa+ZE+vpn8vYN7Pr3l6YmLatsWnJcO9UPHqC8Ogt88mcVq2PaXcQ5lfsbmpVtzelQ/acakRfVXyR4qbCvO/Us6JvBgtZUPs/k0XDJYpIAd6/IkO9wK6MFHQmOKJrYrUMMa+CnTNjf5FZae7yrH2ItKD05CvJPKYVXtD6YMjPs/3z5iOOBqYy0AmmctifA35Tsa/FY5t41wnFrPFTn6bfvjIxHYRZsQvQJVcv/oVDvTbMjXo5zI9GESfDAtqIOcpt80bxiVAiHWwuDMxtMn8VY2G3426eqAgUBgWN4iGLtZM3ssijtL0MfMCEmxFOT3iQInJxW42TV3qBW/bnUEBtnmybZda7w6DH+3cZ9Nur5u9xlBsn0ibb2Hb5VR8Yplfu7ni2VBbxkBytf+BEel5XQu05v5V5XUmrgoPNn/T0nSCk03cUfqhpYT1JANnzJ1wsXxdeA6LZaf45DOUApN6L0pNPWGnUZFZmMX6zzvM0kf2w2i0Sfy9EtuYDz9JEecWHR9siBlest2b5J/GoyTRqM/0D5sxCsgi3C0zE3cIVty9VGyaj9A09EwThu2kRG8onXyOxEpIDmyJpFkViejK7GsjJwqNGUVYxacIv5jGBlQa4t/n5O3DzE3bnyW1Jog/c5W2IPO861R2yQtKdFTBTY96aXZ2w31nCLSij39oyiR7W9PCCM6G879QFbQcSFfCjRKiENOk1seOBA82aJsOULStnWmmjNh63xTyGcpVLb3nq7Gm+rFonTGaZFlDPC/qRteQzPkSEBkYu7tmWk0iTedw9S+s+ij9e2BShKrjcbXLrFjzBnmaP0jPzBm9bT8RDltOa5p3xt4pZssdtdYQ86ApPRleUrYBpDUwUV6w0mlJ3vlJwo+6zRNy7mlUDo09CWmJbjAAHnUckDXCq+eoW1yRVuoFwedsW/WKWVejYfLRBxFTrJ7CoAX/DiuzNSFituyzrxGNvB764iDVmMRnMrAVqatQbN5w8h8k5u8KcTZilj1Cx/yBgKyIwoXvQR1BeZkT8a4EZv2WbUI9Rm0VjCr09YQ8kF9JyCI0zP2YArYMdqk050uTQpYsUUFMLnV7dksLBLNfZqTk7YZZ4dONja/ZuQql7iPumsyBeAuOZIzqc0OXGYsiiReur005urLBOnKGamFCirLChLR1ze1j9QCujYwFYP1khFRYl8WiKH4Vvmjo97R3JprDQipgzZ1Npk+GpUSbozMPaR1Q7/CeZxbbKt2zfKZd2tSdSRofEMgyR4EYiWvkQUUodE2xRSwu+oF6jJ2SJU5bFTK9D8ZK1BsJJHHinxWo2vbLNQj7h9Ij2SFt4EZ0dlk66BN7xz564Szum8XenyDFhSRvieM8G4faCOjqkc04T8rKlp2eVwiV7xszTAJDZTea/LWu4QpiYcA+HAOW/6xYjFlG6Xx5AkTmkQicLDsnrZDVn2bWdcCgnbIL9OyfSgkdLj96qV7bQtrwvWHW+WRXWlo9z+eB5foD4slK948t4wzGdxWOIjKFHLkX52oJMVMQySCdN85hUFFtb4wyJGw5z1SIopHY87yJyeGBO4TYVPzesvQdLAmryIbxIUjoY0OlGUX6m+2VlLSbFUizO58Oe1WABk+Q/qMwrMm6Mi6RXKcyMR1MFbtWmcVsmsOIZFk5blS69Yazpwh3JDStEJYhm1yIRO5cOognowhEqOb0ZlMkxGZffRVQ2rVzdmVDEfMY8dqyzYpaMXdMUEicpdmBMxZlOIGKfwB3Tcj1T4g0KZXx5xsVeWSvQWdZtlK07DWaLuW4/raqVmPULymh8KD3lsmGnCdTMqLHpEnaKE0HMnJnX4K5ZVpLEBHxIPbCiZ25R+LSQ/H0DcUt4y5aONV6Hb9K7PeVK6CoUmlKbPRMlXeJ2I/GCzoVjG0WjcQCDdZ7SU50bDZ0wh9mkhtzVNhA3baVnFeZCXuAWpbNrVa8xC5jymkZNyZCdR9PUhT1hCHMVa7ZEhrj7cmPT+Du39eZClu158ZBiBrFl0gu6EAKyC5g/07/Rf+FB5IqgRtZ1tbHA0CVtJD4SXKQDkwmcKEovWH/nC13uWILkM1bSTrkOnjxM8oHhE34/y4xEV+aNp2lBRNMhmSMKZqHp1rwZsURmv4Bc/byIV5hpm3xwYqHVCWy5GpCgoSwGA0xI4AV/tclvPGlhD8HXeZXSqsPREnLJklg4f0O4v0pixndleyvSnsF97TR1C4RYMPeB7zNXdOkTyoy5tfhfnXZWKUgyItskoWVXiEWZhnn4Ancd64N9ijSyqrBHTSxWmhFwgikfQNuYl2B6ekTQfbLmUL2uSQ3Jx23PuzEpL0TMahgoWFu369GiitolUeJVojifbjfIcriAoZ6nqR9eD4hjxWnKRRjMTMrswNCVa6QX9zArYdbMbbiIs7sNP0klUOjcIawpS05jA0ibPHqepQo7iLK5bASqj3XKalAVsWwCvc5ZtM1JuqTcuRi03WGMLQUqBOp5sfZNk3Blnuab7mse2x76DV2knGYHOy3XOdBDTA3Tcm9g5PCp8Bp1UZjZ2gjf6t3fZ9NbkXse2EHglA/4Dxwb6tPYXc+qpLpOD1ao5wy7OduCmjnY4Y6hpGdsglI6RIGGpBDB+Y/vfmDju+9+/vnnX3/9dWDg15+fvviCjRcvvhg5eJPLZHpUFXgdv0Bs1gtbkJxYjURWgOphLro6e++3nOv8I4DItEDm6VNA67cBwAyQ+44D+d0ffJsFBjrBKo/fA75i/CANx0vwl6f0TsCH//bb+/fv//hj7OjPP/FNzOVIF4GO3AfMPcEvzwLoOKs/7VET2PKA9gv4OuB68FP+559jY3/81/v3cLUYTIwmxlMBlowY/MN71pkCdhLx89X/kHG2jx9+cLzgPug7yJ0Q9+GPP47InYCJ0/vQ3J3YXv2Chi3gNRbSLeEoIfnnn/1HRzDF9wTJ3wiQT+Xr/A/1df6gAMaO0x88WYFopKK99/mNxobvbWB3YoDfh7EjfCPInaC3we1GgMNY0OGP1bQ/kthZYouEDz46GoNvITY5IOEYxGJaROI9QxoNk0bjv7YV5xbug/RA/CxcE7kRf1LfBM4RlvgRZpHXZNUhQI5hk+QGyaH8odNA+l/rr2THKUJYTMr8fK84t3YvvvsO1h5YpJ/egz225Uq+w7vH1vBuTw1w/qELh9vMnz79D683dNtV/PAzxpgc2/eGLK2O8adtHBwcHImBH1V5/PLLe+v4zT4GMF0cGCDLtjx+Vo7//Pk/3YF2N9en6k+zf+cAGcQzWYftIn6xXuSYef1HBwd2fFQYPsOrLfbOyIh059Csg3a6Ug3d9k6tKy/HQO8in8Y9jHcINiZ0sSE88MEfsp53OGAJD5ExKsbQMB+7ZCCX8f+/hIGeSOMtG3tk/N8+9dgh7avWeA8rOnrkkVMMw23Y3vdtKWf5MPEN4kvHdlwmRqe9xy5Cuq7zL8mlugyKkgBNRpKNcDjxP4tJgPEYbnTqAAAAAElFTkSuQmCC" alt="Logo S.R.L Course">
+    <span class="nama-bimbel">S.R.L Course</span>
+  </header>
+  <main class="utama-login">
+    <svg id="hero" class="hero" viewBox="0 0 720 500" role="img" aria-label="Peta Indonesia timbul di atas laut, dengan gunung, komodo, cenderawasih, rafflesia, padi, dan kapal"></svg>
+    <div class="kartu kartu-masuk">
+      <p class="label-topik" style="font-size:1rem">IPAS • Kelas 5 SD</p>
+      <h1 class="judul-login">Bab 6<br><span>Indonesiaku Kaya Raya</span></h1>
+      <p class="redup-teks">Buku Digital Interaktif: 8 topik, gambar yang bisa diklik, dan 160 soal kuis.</p>
+      <label for="inputNama" class="jarak" style="font-weight:800">Nama Pengguna (Siswa)</label>
+      <input id="inputNama" class="masukan" maxlength="30" autocomplete="off" placeholder="Tulis nama lengkapmu">
+      <button type="button" class="tombol emas lebar" onclick="masuk()">Mulai Belajar 🚀</button>
+      <p id="peringatan" class="sorot sembunyi">⚠️ Browser ini tidak bisa menyimpan nilai. Nilai hilang jika halaman ditutup.</p>
+    </div>
+  </main>
+  <footer>Dibuat oleh: AHMAD SHOLEH, S.Pd.</footer>
+</div>
+
+<div id="halAplikasi" class="layar sembunyi">
+  <header class="atas">
+    <img id="logoAtas" alt="Logo S.R.L Course">
+    <span class="nama-bimbel" style="font-size:1.1rem">S.R.L Course</span>
+    <span id="namaAtas" class="nama-atas"></span>
+    <div class="aksi-atas">
+      <button type="button" class="tombol putih kecil" onclick="keluar()">Ganti Siswa</button>
+      <button type="button" id="tombolKembali" class="tombol hijau kecil sembunyi" onclick="keBeranda()">← Kembali ke Daftar Topik</button>
+    </div>
+  </header>
+  <main id="isi"></main>
+  <footer>Dibuat oleh: AHMAD SHOLEH, S.Pd.</footer>
+</div>
+<script>
+/* BANK SOAL. Format: [pertanyaan, jawaban BENAR, salah 1, salah 2, salah 3, penjelasan]. Urutan A-D diacak otomatis. */
+const BANK = [];
+/* TOPIK 1: Peta dan letak */
+BANK[0] = [
+['Bagian peta yang menjelaskan arti simbol-simbol disebut ...','legenda','judul','skala','garis tepi','Legenda berisi keterangan simbol dan warna pada peta.'],
+['Skala pada peta berfungsi untuk menunjukkan ...','perbandingan jarak di peta dengan jarak sebenarnya','nama pembuat peta','jumlah penduduk suatu daerah','waktu pembuatan peta','Dengan skala kita dapat menghitung jarak sebenarnya.'],
+['Skala 1 : 1.000.000 berarti 1 cm di peta sama dengan ... di lapangan.','10 km','1 km','100 km','1.000 km','1.000.000 cm = 10.000 m = 10 km.'],
+['Simbol segitiga berwarna merah pada peta biasanya menunjukkan ...','gunung api yang aktif','ibu kota negara','pelabuhan','danau','Segitiga merah lazim dipakai untuk gunung api.'],
+['Warna biru pada peta umumnya menggambarkan ...','wilayah perairan','dataran rendah','pegunungan','permukiman','Laut, danau, dan sungai digambar biru.'],
+['Jika kita menghadap utara, arah timur berada di sebelah ...','kanan','kiri','belakang','depan','Menghadap utara: timur di kanan, barat di kiri, selatan di belakang.'],
+['Secara geografis, Indonesia terletak di antara Benua ...','Asia dan Australia','Asia dan Afrika','Eropa dan Australia','Amerika dan Asia','Asia berada di utara dan Australia di tenggara Indonesia.'],
+['Dua samudra yang mengapit Indonesia adalah ...','Hindia dan Pasifik','Hindia dan Atlantik','Pasifik dan Arktik','Atlantik dan Pasifik','Samudra Hindia di barat daya, Pasifik di timur laut.'],
+['Letak astronomis suatu wilayah ditentukan berdasarkan ...','garis lintang dan garis bujur','benua dan samudra di sekitarnya','tinggi rendahnya daratan','jumlah pulaunya','Garis lintang dan bujur adalah garis khayal penunjuk posisi.'],
+['Letak astronomis Indonesia adalah ...','6° LU–11° LS dan 95° BT–141° BT','11° LU–6° LS dan 95° BB–141° BB','6° LU–11° LS dan 45° BT–91° BT','23° LU–23° LS dan 95° BT–141° BT','Indonesia berada di sekitar khatulistiwa dan di belahan bumi timur.'],
+['Garis khayal yang membagi bumi menjadi belahan utara dan selatan adalah ...','khatulistiwa','garis bujur nol','garis tanggal','garis pantai','Khatulistiwa adalah garis lintang 0 derajat.'],
+['Karena berada di sekitar khatulistiwa, Indonesia beriklim ...','tropis','kutub','sedang','gurun','Daerah tropis mendapat sinar matahari sepanjang tahun.'],
+['Iklim tropis di Indonesia ditandai dengan ...','musim hujan dan musim kemarau','empat musim yang bergantian','salju di dataran rendah','malam selama enam bulan','Indonesia memiliki dua musim utama.'],
+['Indonesia memiliki ... pembagian waktu.','tiga','dua','empat','satu','WIB, WITA, dan WIT.'],
+['Jika di Surabaya pukul 08.00 WIB, maka di Makassar pukul ...','09.00 WITA','07.00 WITA','10.00 WITA','08.00 WITA','WITA lebih cepat 1 jam daripada WIB.'],
+['Jika di Jayapura pukul 12.00 WIT, maka di Medan pukul ...','10.00 WIB','14.00 WIB','11.00 WIB','12.00 WIB','WIT lebih cepat 2 jam daripada WIB.'],
+['Perbedaan waktu di Indonesia disebabkan oleh perbedaan ...','garis bujur','garis lintang','ketinggian tempat','curah hujan','Bujur menentukan kapan matahari terbit di suatu tempat.'],
+['Keuntungan letak geografis Indonesia di jalur antara dua benua adalah ...','ramai dilalui perdagangan antarnegara','tidak pernah turun hujan','tidak memiliki laut','terbebas dari semua bencana','Posisi silang membuat perdagangan dan pertukaran budaya ramai.'],
+['Negara yang berbatasan darat dengan Indonesia di Pulau Kalimantan adalah ...','Malaysia','Thailand','Filipina','Vietnam','Kalimantan berbatasan darat dengan Malaysia.'],
+['Negara yang berbatasan darat dengan Indonesia di Pulau Papua adalah ...','Papua Nugini','Australia','Selandia Baru','Timor Leste','Papua bagian timur adalah wilayah Papua Nugini.']
+];
+/* TOPIK 2: Maritim dan agraris */
+BANK[1] = [
+['Indonesia disebut negara maritim karena ...','wilayah lautnya sangat luas','wilayahnya seluruhnya pegunungan','penduduknya semua petani','tidak memiliki pantai','Lautan mencakup sebagian besar wilayah Indonesia.'],
+['Indonesia disebut negara agraris karena ...','banyak penduduk bekerja di bidang pertanian','banyak penduduk bekerja di tambang','daratannya tertutup es','lautnya lebih dalam','Agraris berkaitan dengan pertanian.'],
+['Negara yang terdiri atas banyak pulau disebut negara ...','kepulauan','daratan','kerajaan','benua','Indonesia adalah negara kepulauan terbesar di dunia.'],
+['Jumlah pulau di Indonesia adalah ...','lebih dari 17.000','sekitar 1.700','kurang dari 500','tepat 34','Indonesia memiliki lebih dari 17.000 pulau.'],
+['Pekerjaan yang sesuai dengan penduduk daerah pesisir adalah ...','nelayan','pemetik teh','penebang pinus','peternak sapi perah','Pesisir dekat laut.'],
+['Daerah dataran tinggi yang sejuk cocok untuk menanam ...','teh','kelapa','bakau','rumput laut','Teh tumbuh baik di daerah sejuk.'],
+['Petani garam memanfaatkan ... untuk menguapkan air laut.','panas matahari','air hujan','salju','air sungai','Air menguap, garam tertinggal.'],
+['Manakah hasil laut?','mutiara','kopi','jagung','karet','Mutiara dihasilkan kerang di laut.'],
+['Manakah hasil pertanian dan perkebunan?','kopi dan tebu','udang dan cumi','tuna dan tongkol','garam dan mutiara','Kopi dan tebu ditanam di darat.'],
+['Deklarasi yang menegaskan laut antarpulau sebagai wilayah Indonesia adalah ...','Deklarasi Djuanda','Sumpah Pemuda','Deklarasi Bangkok','Piagam Jakarta','Deklarasi Djuanda diumumkan 13 Desember 1957.'],
+['Tanggal 13 Desember diperingati sebagai Hari ...','Nusantara','Pahlawan','Bumi','Pendidikan Nasional','Hari Nusantara memperingati Deklarasi Djuanda.'],
+['Fungsi laut bagi negara kepulauan adalah ...','menghubungkan antarpulau','memisahkan bangsa selamanya','menggantikan sawah','menghentikan perdagangan','Kapal mengangkut orang dan barang antarpulau.'],
+['Tanah di sekitar gunung api subur karena ...','mengandung mineral dari abu vulkanik','selalu tertutup salju','tidak pernah basah','penuh pasir pantai','Abu vulkanik yang melapuk menambah kesuburan.'],
+['Faktor yang TIDAK mendukung pertanian adalah ...','tanah tercemar limbah','tanah subur','air yang cukup','sinar matahari','Pencemaran merusak tanah dan tanaman.'],
+['Sistem pengairan sawah tradisional di Bali disebut ...','subak','sasi','ladang','tambak','Subak mengatur pembagian air secara bersama.'],
+['Kolam di dekat pantai untuk memelihara bandeng atau udang disebut ...','tambak','sawah','ladang','waduk','Tambak berisi air payau.'],
+['Rumput laut dapat dimanfaatkan sebagai bahan ...','agar-agar','bensin','kaca jendela','aspal','Rumput laut diolah menjadi agar-agar.'],
+['Sikap yang menjaga Indonesia sebagai negara maritim adalah ...','tidak membuang sampah ke laut','menangkap ikan dengan bom','mengambil terumbu karang','menebang semua bakau','Laut bersih menjaga sumber pangan.'],
+['Jika sawah terus diubah menjadi bangunan, akibat yang mungkin terjadi adalah ...','hasil pangan berkurang','hasil beras bertambah','laut makin luas untuk padi','petani makin mudah menanam','Lahan tanam berkurang sehingga produksi turun.'],
+['Hubungan penduduk pesisir dan pegunungan yang tepat adalah ...','saling menukar hasil sesuai kebutuhan','tidak pernah saling membutuhkan','bersaing untuk saling merugikan','hanya pesisir yang perlu bantuan','Perbedaan hasil alam membuat daerah saling melengkapi.']
+];
+/* TOPIK 3: Flora */
+BANK[2] = [
+['Flora adalah istilah untuk ...','seluruh tumbuhan di suatu wilayah','seluruh hewan di suatu wilayah','seluruh barang tambang','seluruh penduduk','Flora = tumbuhan, fauna = hewan.'],
+['Persebaran flora Indonesia dibagi menjadi ...','Asiatis, Peralihan, dan Australis','Asiatis, Eropa, dan Afrika','Utara, Selatan, dan Tengah','Kutub, Sedang, dan Gurun','Ketiganya mengikuti wilayah barat, tengah, dan timur.'],
+['Flora Asiatis terdapat di wilayah Indonesia bagian ...','barat','timur','tengah','paling selatan saja','Meliputi Sumatra, Jawa, Kalimantan, dan Bali.'],
+['Pulau yang floranya bercorak Australis adalah ...','Papua','Sumatra','Jawa','Kalimantan','Papua dahulu pernah tersambung dengan Australia.'],
+['Rafflesia arnoldii banyak dikaitkan dengan provinsi ...','Bengkulu','Papua','Nusa Tenggara Timur','Gorontalo','Bengkulu dikenal sebagai Bumi Rafflesia.'],
+['Ciri bunga Rafflesia arnoldii adalah ...','berukuran sangat besar','tumbuh di dalam laut','berbatang tinggi berkayu','berdaun sangat lebar','Rafflesia tidak memiliki batang dan daun sejati.'],
+['Tumbuhan khas Sulawesi yang dikenal sebagai kayu hitam adalah ...','eboni','jati','matoa','cendana','Eboni berwarna gelap dan bernilai tinggi.'],
+['Kayu harum yang khas dari Nusa Tenggara Timur adalah ...','cendana','meranti','bakau','pinus','Cendana dipakai untuk minyak wangi dan kerajinan.'],
+['Matoa adalah tanaman buah khas ...','Papua','Jawa Barat','Aceh','Bali','Matoa termasuk tumbuhan khas Papua.'],
+['Tumbuhan yang menjadi makanan pokok sebagian warga Maluku dan Papua adalah ...','sagu','gandum','teh','tebu','Pati sagu diolah menjadi papeda.'],
+['Pala dan cengkih terkenal sebagai rempah dari ...','Maluku','Riau','Lampung','Banten','Maluku dijuluki Kepulauan Rempah.'],
+['Pohon yang banyak dibudidayakan di Jawa untuk perabot kuat adalah ...','jati','sagu','matoa','bakau','Kayu jati kuat dan awet.'],
+['Tumbuhan merambat di hutan yang dibuat kursi dan anyaman adalah ...','rotan','padi','anggrek','teh','Rotan lentur dan kuat.'],
+['Ciri hutan hujan tropis di Indonesia barat adalah ...','lebat dan banyak jenis tumbuhan','hanya ditumbuhi kaktus','seluruh pohonnya kecil dan jarang','tertutup es sepanjang tahun','Curah hujan tinggi mendukung pertumbuhan.'],
+['Sabana yang luas lebih banyak dijumpai di Nusa Tenggara karena ...','curah hujannya relatif sedikit','hujannya sepanjang hari','suhunya sangat dingin','tanahnya selalu tergenang','Daerah kering cocok bagi rumput.'],
+['Eukaliptus merupakan contoh flora bercorak ...','Australis','Asiatis','Eropa','Afrika','Eukaliptus juga banyak di Australia.'],
+['Flora endemik adalah tumbuhan yang ...','secara alami hanya ada di daerah tertentu','bisa ditemukan di semua negara','selalu ditanam di pot','tidak pernah berbunga','Endemik berarti khas suatu daerah.'],
+['Manakah yang TIDAK memengaruhi persebaran tumbuhan?','nama daerahnya','curah hujan','jenis tanah','suhu udara','Tumbuhan dipengaruhi kondisi alam, bukan nama.'],
+['Cara melindungi flora langka adalah ...','menjaga habitatnya di cagar alam','memetik untuk koleksi','membakar hutan di sekitarnya','menjualnya sebanyak mungkin','Cagar alam melindungi tumbuhan di tempat aslinya.'],
+['Saat melihat bunga langka di hutan, sikap yang tepat adalah ...','mengamati tanpa merusaknya','mencabut sampai akarnya','menginjaknya','membawanya pulang','Amati, foto, dan biarkan tetap tumbuh.']
+];
+/* TOPIK 4: Fauna */
+BANK[3] = [
+['Fauna adalah istilah untuk ...','dunia hewan di suatu wilayah','dunia tumbuhan','lapisan tanah','jenis batuan','Fauna berarti hewan.'],
+['Garis Wallace membatasi fauna ...','Asiatis dan Peralihan','Peralihan dan Australis','Australis dan Eropa','darat dan laut','Di barat Garis Wallace bercorak Asiatis.'],
+['Garis Wallace melalui ...','Selat Lombok dan Selat Makassar','Selat Sunda dan Selat Malaka','Selat Bali dan Laut Jawa','Laut Arafura dan Selat Torres','Garis itu memisahkan Bali–Lombok dan Kalimantan–Sulawesi.'],
+['Pada peta persebaran fauna, Garis Weber berada di bagian ...','timur Indonesia','barat Sumatra','utara Jawa','selatan Kalimantan','Garis Weber berada dekat wilayah Maluku.'],
+['Tokoh yang namanya dipakai untuk garis batas di Selat Lombok adalah ...','Alfred Russel Wallace','Max Weber','James Watt','Isaac Newton','Wallace meneliti hewan Nusantara pada abad ke-19.'],
+['Manakah fauna Asiatis?','gajah Sumatra','kasuari','komodo','kanguru pohon','Gajah hidup di wilayah barat.'],
+['Manakah fauna Peralihan?','anoa','harimau Sumatra','badak Jawa','cenderawasih','Anoa hanya ada di Sulawesi.'],
+['Manakah fauna Australis?','kasuari','orang utan','anoa','banteng','Kasuari hidup di Papua dan sekitarnya.'],
+['Komodo secara alami hidup di ...','Nusa Tenggara Timur','Kalimantan Barat','Sumatra Utara','Jawa Tengah','Komodo ada di Pulau Komodo, Rinca, Flores, dan sekitarnya.'],
+['Burung yang dijuluki burung surga adalah ...','cenderawasih','jalak Bali','maleo','elang','Bulunya sangat indah.'],
+['Orang utan secara alami hidup di hutan ...','Sumatra dan Kalimantan','Papua dan Maluku','Sulawesi dan Bali','Jawa dan Sumba','Orang utan adalah fauna Asiatis.'],
+['Badak bercula satu dilindungi di Taman Nasional ...','Ujung Kulon','Komodo','Lorentz','Bunaken','Ujung Kulon ada di ujung barat Jawa.'],
+['Babirusa dan maleo adalah hewan khas wilayah ...','Peralihan','Asiatis','Australis','kutub','Keduanya khas Sulawesi dan sekitarnya.'],
+['Hewan berkantung banyak dijumpai di ...','Papua','Jawa','Sumatra','Bali','Ciri fauna Australis adalah hewan berkantung.'],
+['Fauna Asiatis umumnya ditandai dengan ...','banyak hewan menyusui berukuran besar','semua hewannya berkantung','tidak ada kera','hanya ada burung','Contohnya gajah, badak, dan harimau.'],
+['Fauna Peralihan memiliki keunikan karena ...','banyak hewan khas yang tidak ada di tempat lain','sama persis dengan hewan Eropa','tidak memiliki hewan darat','semua hewannya dari kutub','Daerah ini lama terpisah oleh laut dalam.'],
+['Fauna Papua mirip dengan Australia karena ...','dahulu daratannya pernah tersambung','suhunya sama dengan kutub','hewannya berenang setiap hari','sama-sama tidak punya hutan','Saat permukaan laut turun, Papua dan Australia menyatu.'],
+['Jalak Bali adalah burung yang ...','berasal dari Bali dan dilindungi','hanya hidup di Papua','termasuk hewan berkantung','sudah boleh diburu bebas','Jalak Bali berbulu putih dan terancam punah.'],
+['Penyebab utama hewan liar terancam punah adalah ...','perburuan dan rusaknya habitat','adanya taman nasional','program penangkaran resmi','larangan berburu','Hewan kehilangan rumah dan jumlahnya berkurang.'],
+['Jika menemukan hewan dilindungi dijual, sebaiknya ...','memberi tahu orang dewasa agar dilaporkan','ikut membelinya','memeliharanya diam-diam','membiarkannya','Perdagangan satwa dilindungi melanggar hukum.']
+];
+/* TOPIK 5: Hayati dan nonhayati */
+BANK[4] = [
+['Sumber daya alam adalah ...','kekayaan alam yang dapat dimanfaatkan manusia','semua barang buatan pabrik','uang yang disimpan di bank','alat elektronik di rumah','SDA berasal dari alam.'],
+['SDA hayati berasal dari ...','makhluk hidup','batuan saja','sinar matahari','logam','Hayati berarti berkaitan dengan makhluk hidup.'],
+['Manakah SDA nonhayati?','nikel','rotan','susu','kapas','Nikel adalah barang tambang.'],
+['Manakah SDA hayati?','kayu','air','emas','udara','Kayu berasal dari pohon.'],
+['Kapas dimanfaatkan sebagai bahan ...','kain','kaca','semen','bensin','Serat kapas dipintal menjadi benang.'],
+['Hewan yang menghasilkan wol adalah ...','domba','ayam','lele','bebek','Bulu domba dibuat menjadi wol.'],
+['Sutra dihasilkan dari ...','kepompong ulat sutra','kulit sapi','daun pisang','sarang lebah','Serat sutra berasal dari kepompong.'],
+['Tumbuhan yang dimanfaatkan sebagai obat tradisional adalah ...','kunyit','bakelit','aspal','kerikil','Kunyit dan jahe sering dipakai sebagai jamu.'],
+['Daerah penghasil timah yang terkenal adalah ...','Bangka Belitung','Bali','Yogyakarta','Gorontalo','Timah banyak ditambang di Bangka Belitung.'],
+['Aspal alam banyak ditambang di Pulau ...','Buton','Madura','Nias','Lombok','Pulau Buton terkenal dengan aspalnya.'],
+['Tambang emas dan tembaga besar terdapat di ...','Mimika, Papua','Bogor, Jawa Barat','Denpasar, Bali','Pontianak, Kalimantan Barat','Kawasan Grasberg berada di Mimika.'],
+['Nikel banyak ditambang di Pulau ...','Sulawesi','Bali','Madura','Lombok','Contohnya di Sorowako dan Morowali.'],
+['Pulau yang terkenal sebagai penghasil batu bara adalah ...','Kalimantan','Bali','Flores','Sumba','Kalimantan menyimpan banyak batu bara.'],
+['Batu bara terutama digunakan untuk ...','bahan bakar pembangkit listrik','bahan makanan','pupuk kandang','bahan kain','Banyak PLTU memakai batu bara.'],
+['Pasir dan batu banyak digunakan untuk ...','bahan bangunan','minuman','obat batuk','pakaian','Dipakai membangun rumah dan jalan.'],
+['Tanah liat dapat dibuat menjadi ...','genteng dan gerabah','benang sutra','minyak goreng','kertas','Tanah liat dibentuk lalu dibakar.'],
+['Minyak goreng di Indonesia banyak dibuat dari ...','kelapa sawit','pohon jati','bambu','rumput laut','Buah sawit diolah menjadi minyak.'],
+['Karet diperoleh dari ...','getah pohon karet','daun teh','batu kapur','kulit ikan','Getah disadap lalu diolah.'],
+['Pasangan yang tepat antara bahan dan asalnya adalah ...','beras – tumbuhan padi','telur – barang tambang','emas – hewan ternak','air – pohon karet','Beras berasal dari padi.'],
+['Persamaan SDA hayati dan nonhayati adalah ...','sama-sama perlu digunakan secara bijak','sama-sama makhluk hidup','sama-sama tidak akan pernah habis','sama-sama dibuat di pabrik','Keduanya harus dijaga.']
+];
+/* TOPIK 6: Dapat dan tidak dapat diperbarui */
+BANK[5] = [
+['SDA yang dapat diperbarui adalah SDA yang ...','tersedia terus atau dapat pulih kembali','habis sekali pakai selamanya','hanya ada di dalam tambang','dibuat oleh mesin','Contoh: air, angin, tumbuhan.'],
+['Manakah yang dapat diperbarui?','sinar matahari','minyak bumi','batu bara','timah','Matahari bersinar setiap hari.'],
+['Manakah yang tidak dapat diperbarui?','gas alam','angin','padi','ikan','Gas alam terbentuk sangat lama.'],
+['Minyak bumi tidak dapat diperbarui karena ...','pembentukannya memerlukan jutaan tahun','mudah ditanam kembali','selalu turun bersama hujan','berasal dari angin','Jauh lebih lama daripada kecepatan pemakaiannya.'],
+['Hutan termasuk SDA yang dapat diperbarui asalkan ...','ditanami kembali dan dijaga','ditebang seluruhnya','dibakar setiap tahun','diubah jadi tambang','Tanpa penanaman, hutan bisa hilang.'],
+['Energi listrik tenaga air disebut ...','PLTA','PLTU','PLTD','PLTG','PLTA = Pembangkit Listrik Tenaga Air.'],
+['Panel surya mengubah ... menjadi listrik.','cahaya matahari','batu bara','solar','air laut','Panel surya menangkap cahaya matahari.'],
+['Kincir angin raksasa di Sidrap menghasilkan listrik dari ...','angin','gas','uap minyak','arus sungai','Sidrap ada di Sulawesi Selatan.'],
+['Energi yang berasal dari panas di dalam bumi disebut ...','panas bumi','biogas','energi angin','energi surya','Contohnya di Kamojang, Jawa Barat.'],
+['Biogas dapat dibuat dari ...','kotoran ternak','pecahan kaca','batu kali','besi tua','Penguraian kotoran menghasilkan gas.'],
+['Bensin dan solar berasal dari ...','minyak bumi','batu kapur','kelapa muda','air laut','Minyak bumi disuling menjadi bahan bakar.'],
+['Jika emas terus ditambang, persediaannya akan ...','makin berkurang','makin bertambah','tetap sama','tumbuh kembali tiap tahun','Emas tidak dapat diperbarui.'],
+['Cara menghemat SDA tak terbarukan adalah ...','bersepeda untuk jarak dekat','menyalakan mesin saat parkir lama','membiarkan lampu menyala siang hari','naik motor ke rumah sebelah','Mengurangi pemakaian bahan bakar.'],
+['Kelompok yang seluruhnya dapat diperbarui adalah ...','air, angin, padi','emas, air, ikan','batu bara, angin, sapi','timah, gas, nikel','Ketiganya tersedia atau dapat diadakan lagi.'],
+['Kelompok yang seluruhnya tidak dapat diperbarui adalah ...','batu bara, nikel, gas alam','kayu, emas, angin','matahari, timah, ikan','air, minyak, padi','Ketiganya bisa habis.'],
+['Ikan termasuk dapat diperbarui, tetapi bisa berkurang drastis jika ...','ditangkap berlebihan termasuk anaknya','dibiarkan berkembang biak','ditangkap dengan jaring yang sesuai','lautnya dijaga bersih','Ikan muda perlu kesempatan tumbuh.'],
+['Air bersih dapat menjadi langka jika ...','sumbernya tercemar','daerah resapan dijaga','keran ditutup setelah dipakai','pohon ditanam','Air tercemar tidak layak dipakai.'],
+['Manfaat energi alternatif adalah ...','mengurangi ketergantungan pada bahan bakar fosil','mempercepat habisnya minyak','menambah asap','menghentikan daur air','Energi alternatif lebih ramah lingkungan.'],
+['Kaleng aluminium sebaiknya ...','didaur ulang','dibuang ke sungai','dibakar di halaman','dikubur bersama sisa makanan','Daur ulang menghemat bahan tambang.'],
+['Pernyataan yang benar adalah ...','Semua SDA perlu dihemat.','Yang dapat diperbarui boleh diboroskan.','Batu bara dapat ditanam.','Matahari akan habis besok.','Bahkan SDA terbarukan bisa rusak.']
+];
+/* TOPIK 7: Pemanfaatan bijak */
+BANK[6] = [
+['Memanfaatkan SDA secara bijak berarti ...','menggunakan secukupnya dan menjaganya','mengambil sebanyak-banyaknya','tidak memakai apa pun','hanya memikirkan hari ini','Bijak memikirkan masa depan.'],
+['Menanam kembali hutan yang gundul disebut ...','reboisasi','urbanisasi','evaporasi','abrasi','Reboisasi memulihkan hutan.'],
+['Menebang pohon tertentu yang sudah tua disebut ...','tebang pilih','tebang habis','ladang berpindah','pembakaran lahan','Pohon muda dibiarkan tumbuh.'],
+['Akibat hutan gundul saat hujan deras adalah ...','banjir dan tanah longsor','udara makin sejuk','air tanah bertambah','hewan makin banyak','Tidak ada akar penahan air dan tanah.'],
+['Pengikisan pantai oleh gelombang laut disebut ...','abrasi','erosi angin','reklamasi','sedimentasi','Abrasi terjadi di pantai.'],
+['Tanaman yang cocok untuk mencegah abrasi adalah ...','bakau','padi','teh','jagung','Akar bakau menahan gelombang.'],
+['Membuat sawah bertingkat di lereng disebut ...','terasering','irigasi','tambak','rotasi','Terasering mengurangi erosi.'],
+['Menangkap ikan dengan bom berakibat ...','terumbu karang hancur','ikan berkembang pesat','laut makin bersih','karang cepat tumbuh','Ledakan merusak habitat dan membunuh anak ikan.'],
+['Lahan bekas tambang sebaiknya ...','direklamasi','dibiarkan berlubang','dijadikan tempat sampah liar','digali lebih dalam tanpa izin','Reklamasi memulihkan lahan.'],
+['3R adalah singkatan dari ...','Reduce, Reuse, Recycle','Read, Run, Rest','Remove, Return, Repeat','Rain, River, Rice','Kurangi, pakai ulang, daur ulang.'],
+['Membawa tas belanja sendiri termasuk contoh ...','mengurangi sampah (reduce)','menambah limbah','eksploitasi','pencemaran','Kantong plastik sekali pakai berkurang.'],
+['Menggunakan botol bekas sebagai pot termasuk ...','reuse','reboisasi','abrasi','erosi','Barang dipakai ulang.'],
+['Limbah pabrik sebaiknya ... sebelum dibuang.','diolah agar tidak berbahaya','dicampur ke sungai','ditambah plastik','disebar ke sawah','Pengolahan mencegah pencemaran.'],
+['Asap kendaraan dan pabrik menyebabkan pencemaran ...','udara','suara saja','cahaya','tidak ada','Asap mengotori udara.'],
+['Pupuk yang lebih ramah bagi tanah jika digunakan dengan tepat adalah ...','kompos','oli bekas','serpihan plastik','air sabun','Kompos memperbaiki kesuburan tanah.'],
+['Mengganti jenis tanaman secara bergiliran disebut ...','rotasi tanaman','tebang pilih','abrasi','daur air','Unsur hara tidak terkuras oleh satu jenis.'],
+['Membakar hutan untuk membuka lahan menyebabkan ...','kabut asap dan matinya hewan','tanah selalu lebih sehat','udara bersih','sumber air bertambah','Asap mengganggu pernapasan.'],
+['Cara menghemat listrik di kelas adalah ...','mematikan lampu dan kipas saat keluar','menyalakan proyektor semalaman','membuka kulkas lama-lama','menambah lampu di siang hari','Hemat listrik menghemat bahan bakar pembangkit.'],
+['Mengapa SDA perlu dijaga untuk masa depan?','agar generasi berikutnya masih dapat memanfaatkannya','agar cepat habis','agar harga selalu naik','agar tidak ada yang boleh makan','Itulah prinsip berkelanjutan.'],
+['Teman membuang sampah ke sungai. Sikap yang tepat adalah ...','mengingatkan dengan santun dan mengajak ke tempat sampah','ikut membuang','mengejeknya keras-keras','pura-pura tidak melihat','Ajakan santun lebih mudah diterima.']
+];
+/* TOPIK 8: Asesmen sumatif */
+BANK[7] = [
+['Indonesia terletak di antara Samudra Hindia dan Samudra ...','Pasifik','Atlantik','Arktik','Antarktika','Itulah letak geografis Indonesia.'],
+['Batas bujur wilayah Indonesia kira-kira ...','95° BT sampai 141° BT','6° BT sampai 11° BT','95° BB sampai 141° BB','0° sampai 45° BT','Indonesia berada di bujur timur.'],
+['Kota di zona WIB adalah ...','Palembang','Ambon','Denpasar','Jayapura','Sumatra memakai WIB.'],
+['Bagian peta yang menunjukkan arah disebut ...','mata angin','legenda','skala','inset','Mata angin menunjukkan utara dan arah lain.'],
+['Ciri negara maritim adalah ...','memiliki wilayah laut yang luas','tidak memiliki pantai','hanya punya gurun','seluruhnya daratan','Laut menjadi bagian penting.'],
+['Hasil utama yang menunjukkan ciri agraris adalah ...','padi','tuna','mutiara','garam laut','Padi adalah hasil pertanian.'],
+['Flora khas Indonesia bagian barat adalah ...','Rafflesia arnoldii','matoa','eukaliptus','sagu Papua','Rafflesia ditemukan di Sumatra.'],
+['Cendana termasuk flora wilayah ...','Peralihan','Asiatis','Australis','kutub','Cendana khas Nusa Tenggara.'],
+['Garis yang memisahkan corak fauna Bali dan Lombok adalah ...','Garis Wallace','Garis Weber','khatulistiwa','garis bujur nol','Garis Wallace melewati Selat Lombok.'],
+['Komodo dan anoa termasuk fauna ...','Peralihan','Asiatis','Australis','Eropa','Keduanya berada di wilayah tengah.'],
+['Cenderawasih termasuk fauna ...','Australis','Asiatis','Peralihan','Afrika','Cenderawasih khas Papua.'],
+['Manakah pasangan SDA hayati?','ikan dan kayu','emas dan air','nikel dan tanah','batu bara dan udara','Ikan dan kayu berasal dari makhluk hidup.'],
+['SDA yang tidak dapat diperbarui adalah ...','timah','angin','air hujan','jagung','Timah adalah barang tambang.'],
+['Sumber energi terbarukan adalah ...','matahari','solar','batu bara','bensin','Matahari tersedia terus.'],
+['Daerah yang dikenal dengan hasil nikel adalah ...','Sulawesi','Bali','Madura','Nias','Sulawesi kaya nikel.'],
+['Maluku sejak dahulu terkenal dengan hasil ...','rempah-rempah','gandum','salju','kurma','Pala dan cengkih menarik pedagang dunia.'],
+['Cara mencegah abrasi adalah ...','menanam bakau','menambang pasir pantai','menebang bakau','mengambil karang','Bakau melindungi pantai.'],
+['Dampak penambangan tanpa pemulihan adalah ...','tanah rusak dan berlubang','tanah langsung subur','air pasti makin jernih','hutan tumbuh lebih cepat','Lahan perlu direklamasi.'],
+['Pada peta kekayaan alam, simbol ikan sebaiknya dijelaskan di bagian ...','legenda','judul','bingkai','nomor halaman','Legenda menjelaskan arti simbol.'],
+['Wujud rasa syukur atas kekayaan alam Indonesia adalah ...','memanfaatkannya dengan bijak dan melestarikannya','menghabiskannya secepat mungkin','merusak yang tidak dipakai','membiarkannya dicuri','Syukur ditunjukkan lewat tindakan menjaga.']
+];
+/* ===================== GAMBAR SVG SEMI-3D ===================== */
+const WARNA = { hijau:['#86efac','#15803d'], tua:['#34d399','#065f46'], biru:['#7dd3fc','#0369a1'], emas:['#fde68a','#d97706'], merah:['#fca5a5','#b91c1c'], coklat:['#d6a46c','#7c3f12'], abu:['#cbd5e1','#475569'], hitam:['#64748b','#111827'], putih:['#ffffff','#cbd5e1'], jingga:['#fdba74','#c2410c'], ungu:['#d8b4fe','#7e22ce'] };
+function siapkanDefs(){
+  let h = '';
+  for(const n in WARNA){
+    h += `<radialGradient id="r-${n}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${WARNA[n][0]}"/><stop offset="1" stop-color="${WARNA[n][1]}"/></radialGradient>`;
+    h += `<linearGradient id="l-${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${WARNA[n][0]}"/><stop offset="1" stop-color="${WARNA[n][1]}"/></linearGradient>`;
+  }
+  h += '<filter id="bayang" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#06283d" flood-opacity=".35"/></filter>';
+  document.getElementById('defs').innerHTML = h;
+}
+const R = n => `url(#r-${n})`, L = n => `url(#l-${n})`;
+const kilap = (x,y,rx,ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45"/>`;
+const bola = (x,y,r,w) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${R(w)}"/>`;
+const oval = (x,y,rx,ry,w) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${R(w)}"/>`;
+const bentuk = (d,w) => `<path d="${d}" fill="${L(w)}"/>`;
+const garis = (d,c,t) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mata = (x,y) => `<circle cx="${x}" cy="${y}" r="3" fill="#111827"/><circle cx="${x+1}" cy="${y-1}" r="1" fill="#fff"/>`;
+
+/* setiap ikon digambar pada kotak 100 x 100 */
+const IKON = {
+  globe: () => bola(50,48,38,'biru') + bentuk('M28 26q14-10 28-4l-6 10 9 8-12 6-4 12-10-6-12 2q-3-18 7-28z','hijau') + bentuk('M60 56l16-6 8 6q-6 16-20 22l-8-10z','hijau') + kilap(36,28,13,8),
+  gunung: () => bentuk('M6 82L38 26l18 28 10-14 28 42z','tua') + bentuk('M38 26L28 44l8-4 6 6 7-4z','putih') + bentuk('M66 40l-7 11 6-2 5 4 6-3z','putih') + oval(50,83,44,6,'coklat'),
+  kapal: () => bentuk('M8 62h84L76 84H24z','merah') + bentuk('M30 42h34v20H30z','putih') + bentuk('M48 20h10v22H48z','abu') + bola(39,52,4,'biru') + bola(54,52,4,'biru') + garis('M6 86q11-8 22 0t22 0t22 0t22 0','#0284c7',6),
+  padi: () => garis('M50 92Q46 55 66 20M50 92Q48 62 28 36','#15803d',5) + [[66,20],[60,28],[70,30],[57,40],[68,42],[28,36],[36,42],[27,47],[41,54],[33,58]].map(p=>oval(p[0],p[1],5,8,'emas')).join('') + bentuk('M50 90q18-8 30-30-4 26-30 30z','hijau'),
+  ikan: () => bentuk('M72 50L94 32v36z','jingga') + oval(46,50,34,22,'jingga') + bentuk('M38 30q14-14 26 2z','merah') + mata(28,45) + garis('M20 58q8 4 14 0','#7c2d12',3) + garis('M46 36q10 14 0 28M60 38q8 12 0 24','#9a3412',2) + kilap(40,39,16,5),
+  garam: () => oval(50,80,40,9,'abu') + bentuk('M16 78L50 28l34 50z','putih') + bentuk('M36 50h12v12H36zM56 60h10v10H56z','putih') + garis('M30 70l20-34','#fff',4),
+  rafflesia: () => [0,72,144,216,288].map(a=>`<g transform="rotate(${a} 50 50)">${oval(50,25,18,21,'merah')}${bola(45,20,3,'emas')}${bola(56,28,2.5,'emas')}</g>`).join('') + bola(50,50,19,'jingga') + bola(50,50,11,'coklat') + kilap(43,43,6,4),
+  tunggul: () => bentuk('M30 48h40l6 38H24z','coklat') + oval(50,48,20,9,'emas') + garis('M42 48q8-5 16 0q-8 5-16 0','#92400e',2) + garis('M28 84l-14 8M72 84l14 8','#7c3f12',6),
+  pohon: () => bentuk('M44 56h12v34H44z','coklat') + bola(34,48,19,'tua') + bola(66,48,19,'tua') + bola(50,32,24,'hijau') + kilap(42,22,9,6) + oval(50,90,24,5,'coklat'),
+  anggrek: () => garis('M50 94Q40 70 50 52','#15803d',6) + [0,72,144,216,288].map(a=>`<g transform="rotate(${a} 50 40)">${oval(50,22,11,17,'ungu')}</g>`).join('') + bola(50,40,9,'emas') + bentuk('M46 84q-24-2-30-22 24 0 30 22z','hijau'),
+  komodo: () => oval(50,86,42,6,'abu') + garis('M30 60Q10 64 6 80','#4d5d3a',9) + garis('M34 66l-8 16M50 68l-2 16M62 66l8 16M70 60l14 14','#3f4d30',7) + oval(48,58,26,15,'tua') + oval(76,44,17,12,'tua') + mata(78,40) + garis('M80 50l12-2','#052e16',2) + garis('M92 48l5 4M92 48l6-1','#dc2626',2) + kilap(42,50,14,4),
+  gajah: () => bentuk('M28 62h12v26H28zM58 62h12v26H58z','abu') + oval(46,52,30,23,'abu') + bola(70,38,19,'abu') + oval(60,38,11,15,'abu') + garis('M84 42q10 14 4 30q-2 8 6 8','#64748b',9) + garis('M76 54q4 8 12 8','#fff',4) + mata(76,34),
+  cenderawasih: () => garis('M44 56Q20 66 8 92M46 58Q34 76 30 94','#d97706',5) + bentuk('M42 52Q8 40 6 66Q26 56 46 66z','emas') + oval(52,52,19,15,'coklat') + bola(68,34,13,'emas') + oval(70,42,9,7,'hijau') + bentuk('M78 30l16 4-15 6z','abu') + mata(70,31) + garis('M50 66v14M58 66v14','#78350f',3),
+  anoa: () => bentuk('M26 60h9v28h-9zM60 60h9v28h-9z','hitam') + oval(46,56,28,19,'coklat') + oval(74,42,16,15,'coklat') + garis('M70 30L60 12M80 30l-2-20','#334155',6) + oval(82,50,9,7,'hitam') + mata(74,39),
+  emas: () => bentuk('M10 72l8-18h30l8 18zM46 72l8-18h30l8 18zM28 52l8-18h30l8 18z','emas') + garis('M20 58h24M56 58h24M38 38h24','#fff',3) + bola(78,30,4,'putih'),
+  batu: () => bentuk('M12 76l10-34 24-16 26 10 16 30-14 18H28z','hitam') + bentuk('M22 42l24-16 6 26-22 8z','abu') + bola(64,54,5,'putih') + oval(50,87,40,5,'coklat'),
+  nikel: () => bentuk('M14 74l14-40 28-12 28 22-8 34-36 8z','abu') + bentuk('M28 34l28-12-4 30-24 8z','putih') + bola(62,60,6,'hijau'),
+  minyak: () => bentuk('M26 22h48v62q-24 12-48 0z','biru') + oval(50,22,24,8,'abu') + garis('M26 42q24 10 48 0M26 68q24 10 48 0','#082f49',3) + bentuk('M50 42q14 18 0 26q-14-8 0-26z','hitam') + garis('M33 30v48','#fff',3),
+  gas: () => bentuk('M50 8q34 36 20 62q-6 18-20 20q-22-2-24-24q0-14 12-28q0 14 8 16q-6-24 4-46z','biru') + bentuk('M50 50q18 20 6 34q-18 8-20-10q2-10 14-24z','putih'),
+  air: () => bentuk('M50 8Q84 50 80 64Q76 90 50 90T20 64Q16 50 50 8z','biru') + kilap(38,56,7,14),
+  matahari: () => garis('M50 6v12M50 82v12M6 50h12M82 50h12M19 19l9 9M72 72l9 9M81 19l-9 9M28 72l-9 9','#f59e0b',7) + bola(50,50,25,'emas') + kilap(41,40,9,6),
+  angin: () => bentuk('M46 46h8l5 46H41z','putih') + [0,120,240].map(a=>`<path transform="rotate(${a} 50 42)" d="M50 42L44 16Q46 4 52 6Q58 20 50 42z" fill="${L('abu')}"/>`).join('') + bola(50,42,7,'biru') + oval(50,92,24,4,'hijau'),
+  tanah: () => bentuk('M12 42h76v44H12z','coklat') + bentuk('M12 34q38-14 76 0v12H12z','hijau') + bola(30,62,5,'abu') + bola(64,72,7,'abu') + garis('M50 34V16','#15803d',5) + oval(40,18,11,6,'hijau') + oval(60,14,11,6,'hijau'),
+  daur: () => bola(50,50,40,'hijau') + garis('M32 40q10-18 30-10M70 52q-2 20-24 22M34 68q-12-10-7-22','#fff',7) + bentuk('M56 20l16 14-20 4zM52 66l-14 10 16 8zM18 52l10-16 8 18z','putih'),
+  sawit: () => garis('M52 92Q46 62 52 36','#92400e',10) + ['M52 36Q30 14 8 34Q32 28 52 36','M52 36Q76 12 94 36Q70 28 52 36','M52 36Q40 8 18 10Q40 18 52 36','M52 36Q62 6 86 10Q62 20 52 36'].map(d=>bentuk(d+'z','hijau')).join('') + bola(45,42,7,'jingga') + bola(58,43,7,'merah'),
+  tambang: () => bentuk('M8 36h84L76 54 68 70 58 86H42L32 70 24 54z','coklat') + garis('M24 54h52M32 70h36','#451a03',4) + bentuk('M56 18h22v16H56z','emas') + garis('M58 26L40 16l-8 24','#d97706',5) + bola(62,36,5,'hitam') + bola(76,36,5,'hitam'),
+  pabrik: () => bentuk('M10 88V46l24 14V46l24 14V46l32 14v28z','abu') + bentuk('M68 14h14v42H68z','merah') + bola(72,10,7,'putih') + bola(84,8,9,'putih') + bentuk('M20 68h10v10H20zM42 68h10v10H42zM64 68h10v10H64z','emas'),
+  peta: () => bentuk('M8 24l28-10 28 10 28-10v62L64 86 36 76 8 86z','putih') + bentuk('M36 14l28 10v62L36 76z','biru') + bentuk('M18 46q14-12 22 2t-12 16zM58 40q18-8 24 8t-20 14z','hijau') + bentuk('M62 16q16 0 14 16L65 52 52 30q-2-14 10-14z','merah') + bola(64,28,5,'putih')
+};
+const ikon = (n, label) => `<svg viewBox="0 0 100 100" aria-hidden="true" ${label?'':'focusable="false"'}><g filter="url(#bayang)">${IKON[n]()}</g></svg>`;
+const taruh = (n,x,y,s) => `<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/100})" filter="url(#bayang)">${IKON[n]()}</g>`;
+
+/* Peta: titik [bujur, lintang] diubah ke koordinat layar. x=(bujur-93)*20, y=(8-lintang)*20 */
+const X = lon => (lon-93)*20, Y = lat => (8-lat)*20;
+const jalur = (teksTitik, tutup=true) => 'M' + teksTitik.split(' ').map(p=>{ const [a,b]=p.split(',').map(Number); return X(a).toFixed(1)+' '+Y(b).toFixed(1); }).join('L') + (tutup?'Z':'');
+const PULAU = {
+  barat: ['95.3,5.6 97.5,5.2 100,2.5 103.5,0.8 103.8,-0.3 104.8,-2.2 106,-3 105.8,-5.9 104.5,-5.5 102.2,-4 100.3,-1.5 98.8,1 97,3 95.2,5','105.2,-1.6 106.1,-1.6 106.8,-2.8 106,-3','107.6,-2.6 108.3,-2.7 108,-3.3 107.6,-3.1',
+    '105.2,-6.8 106,-5.9 108.5,-6.4 110.5,-6.9 111,-6.4 112.7,-6.9 114.5,-7.7 114.4,-8.6 111,-8.2 108,-7.8 106.4,-7.4','112.7,-6.8 114,-6.9 113.9,-7.2 112.8,-7.2','114.6,-8.1 115.2,-8.1 115.7,-8.4 115.2,-8.8 114.6,-8.4',
+    '109,1.9 110.5,0.9 112,1.1 114,1.5 115.5,3 116,4.3 117.6,4.2 118,2.3 119,1 117.5,0.5 117,-1 116.2,-2.5 116,-3.7 114.6,-4.1 113,-3.2 111.5,-3 110.2,-2.9 109.9,-1.2 109.1,-0.3 108.9,0.8'],
+  tengah: ['119.8,0.2 120.2,1 121.5,1.1 123,1 124.5,1.2 125.2,1.7 124.7,0.5 123,0.4 121,0.4 120.1,-0.5 121.4,-1.2 123.3,-0.7 123.4,-1.1 121.6,-2 122.4,-3.2 123,-4.2 122.8,-4.7 122,-4.9 121.6,-4 120.9,-3.4 120.9,-2.7 120.3,-3 120.4,-5.5 119.5,-5.5 119.4,-3.5 118.8,-2.7 119.3,-1.3 119.5,-0.5','122.7,-4.6 123.2,-4.8 123,-5.6 122.6,-5.3',
+    '115.9,-8.4 116.4,-8.2 116.7,-8.4 116.5,-8.9 116,-8.8','116.8,-8.5 117.6,-8.2 118,-8.6 118.8,-8.3 119.1,-8.7 117,-9.1','119.9,-8.4 121,-8.3 122.9,-8.1 123,-8.4 121.5,-8.9 120,-8.8','119,-9.5 120,-9.3 120.8,-10 120,-10.2','123.5,-10.3 124,-9.3 125,-9 124.6,-9.9 124,-10.3',
+    '127.4,1.2 127.9,2.2 128.2,1.5 127.9,1 128.7,1.4 128.2,0.7 128.8,0.2 127.9,0.4 128.3,-0.8 127.7,-0.3','126,-3.3 127.1,-3.1 127.2,-3.8 126.2,-3.8','128,-3.1 129.5,-2.8 130.8,-3.6 129.5,-3.4 128.1,-3.4'],
+  timur: ['131,-0.9 132.5,-0.4 134,-0.8 134.3,-2.8 135.5,-3.3 136.5,-2.2 138,-1.6 141,-2.6 141,-9.1 139.5,-8.1 138,-8.4 137.8,-7.3 138.7,-7.1 138,-5.4 135.5,-4.4 133.5,-4 132.8,-3.3 132,-2.9 133.8,-2.5 133,-2.2 131.5,-1.5','134.2,-5.5 134.8,-5.7 134.6,-6.8 134.1,-6.2']
+};
+const TETANGGA = ['109,1.9 111,2.7 113,3.2 114.5,4.6 116.7,7 119,5.2 117.6,4.2 116,4.3 115.5,3 114,1.5 112,1.1 110.5,0.9','141,-2.6 143,-3.5 143,-9 141,-9.1','124.1,-9.3 126,-8.5 127.3,-8.4 125,-9.4'];
+function pulau(d, w){ return `<path d="${d}" transform="translate(0 7)" fill="${WARNA[w][1]}" stroke="#064e3b"/><path d="${d}" fill="${L(w)}" stroke="#ecfdf5" stroke-width="1.2"/>`; }
+function daratan(warna){
+  return TETANGGA.map(p=>pulau(jalur(p),'abu')).join('') + `<g filter="url(#bayang)">${Object.keys(PULAU).map((z,i)=>PULAU[z].map(p=>pulau(jalur(p),warna[i])).join('')).join('')}</g>`;
+}
+const laut = (w,h) => `<rect width="${w}" height="${h}" rx="18" fill="${L('biru')}"/>` + [60,150,260,350].map(y=>garis(`M20 ${y}q30-10 60 0t60 0M${w-220} ${y+25}q30-10 60 0t60 0`,'rgba(255,255,255,.35)',3)).join('');
+const tulisan = (x,y,t,s=16,c='#fff') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" stroke="#06283d" stroke-width="3" paint-order="stroke">${t}</text>`;
+const titik = (s,i) => { const y = Math.min(s.y, 416-(s.r||27)); return `<g class="titik" role="button" tabindex="0" aria-label="${s.n}" data-i="${i}" transform="translate(${s.x} ${y})"><g class="badan"><circle class="alas" r="${s.r||27}" fill="#fff" stroke="#0369a1" stroke-width="3" filter="url(#bayang)"/>${taruh(s.ik,0,0,(s.r||27)*1.55)}</g>${tulisan(0,(s.r||27)+17,s.n,15)}</g>`; };
+
+function gambarHero(){
+  $('hero').innerHTML = `<rect width="720" height="500" rx="32" fill="#e0f2fe"/>` + bola(640,72,40,'emas') +
+    [[110,70],[470,54]].map(p=>oval(p[0],p[1],56,18,'putih')+bola(p[0]-14,p[1]-10,21,'putih')+bola(p[0]+16,p[1]-6,16,'putih')).join('') +
+    `<ellipse cx="360" cy="330" rx="345" ry="140" fill="${L('biru')}" filter="url(#bayang)"/>` +
+    taruh('gunung',175,190,190) + taruh('gunung',300,210,130) + taruh('pohon',455,205,110) +
+    `<g transform="translate(22 235) scale(.68)">${daratan(['hijau','emas','tua'])}</g>` +
+    taruh('cenderawasih',600,190,130) + taruh('rafflesia',90,400,105) + taruh('komodo',215,385,140) + taruh('kapal',440,420,105) + taruh('ikan',545,430,65) + taruh('padi',660,415,90) +
+    `<rect x="135" y="458" width="450" height="34" rx="17" fill="#fff" stroke="#f59e0b" stroke-width="4"/><text x="360" y="481" text-anchor="middle" font-size="18" font-weight="900" fill="#064e3b">Kenali, Cintai, dan Jaga Kekayaan Negeriku!</text>`;
+}
+/* ===================== ADEGAN INTERAKTIF (HOTSPOT) ===================== */
+/* titik: n=nama, ik=ikon, x,y=posisi, t=penjelasan */
+const S = (n,ik,x,y,t,r) => ({n,ik,x,y,t,r});
+function petaLetak(){
+  const g = (x1,y1,x2,y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="9 7"/>`;
+  return laut(1000,440) + daratan(['hijau','hijau','hijau']) + g(0,Y(6),1000,Y(6)) + g(0,Y(-11),1000,Y(-11)) + g(X(95),0,X(95),440) + g(X(141),0,X(141),440) + g(0,Y(0),1000,Y(0)) +
+    tulisan(90,Y(6)-6,'6° LU',15) + tulisan(90,Y(-11)-6,'11° LS',15) + tulisan(X(95)+32,430,'95° BT',15) + tulisan(X(141)-34,430,'141° BT',15) + tulisan(970,Y(0)-6,'0°',15);
+}
+function petaZona(){
+  return laut(1000,440) + daratan(['hijau','emas','jingga']) + tulisan(260,425,'BARAT: ASIATIS') + tulisan(590,425,'TENGAH: PERALIHAN') + tulisan(875,425,'TIMUR: AUSTRALIS');
+}
+function petaGaris(){
+  const l = (p,c,n,x,y) => `<path d="${jalur(p,false)}" fill="none" stroke="#06283d" stroke-width="8"/><path d="${jalur(p,false)}" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="12 7"/>` + tulisan(x,y,n,17,c);
+  return petaZona() + l('117.8,-11 115.8,-9 115.8,-8 117.5,-5 118.5,-2 119.5,1 121,3 126,5','#fca5a5','Garis Wallace',X(125),22) + l('126,-11 128.5,-6 131,-4 130.5,-1 129.5,2 131,5','#fde047','Garis Weber',X(135),50);
+}
+function pemandanganMaritimAgraris(){
+  return `<rect width="1000" height="440" rx="18" fill="#e0f2fe"/>` + bola(500,60,34,'emas') +
+    bentuk('M0 190q120-16 250 0t250 0V440H0z','biru') + bentuk('M500 190q110-90 210-40t290-30V440H500z','hijau') +
+    taruh('gunung',750,155,190) + [270,315,360,405].map((y,i)=>bentuk(`M500 ${y}q250-34 500 0v45H500z`,i%2?'hijau':'emas')).join('') +
+    [230,300,380].map(y=>garis(`M30 ${y}q30-12 60 0t60 0M300 ${y+20}q30-12 60 0t60 0`,'rgba(255,255,255,.5)',4)).join('') +
+    tulisan(250,36,'NEGARA MARITIM',24) + tulisan(750,36,'NEGARA AGRARIS',24);
+}
+function pemandanganAlam(){
+  return `<rect width="1000" height="440" rx="18" fill="#e0f2fe"/>` + taruh('gunung',200,150,250) + taruh('gunung',370,175,170) +
+    bentuk('M0 225q250-40 520 0t480-10V440H0z','hijau') + bentuk('M640 240q180-25 360 0v110q-190 30-360 0z','biru') +
+    bentuk('M0 330q500-30 1000 0V440H0z','coklat') + bentuk('M0 385q500-20 1000 0v55H0z','hitam');
+}
+function pemandanganLingkungan(rusak){
+  let h = `<rect width="1000" height="440" rx="18" fill="${rusak?'#e7e5e4':'#e0f2fe'}"/>` + bola(910,60,34,rusak?'jingga':'emas') +
+    bentuk('M0 220q200-90 420 0t580-20V440H0z', rusak?'coklat':'hijau') + bentuk('M0 345q250-30 500 0t500 0V440H0z', rusak?'coklat':'biru');
+  if(rusak) h += [110,190,270,350].map(x=>bentuk(`M${x} 225h26v45h-26z`,'coklat')+oval(x+13,225,13,6,'emas')).join('') + taruh('pabrik',640,190,170) + taruh('tambang',830,285,120) + [[610,85],[670,65],[730,90]].map(p=>bola(p[0],p[1],34,'abu')).join('') + [[120,390],[260,405],[420,385],[700,400]].map(p=>oval(p[0],p[1],18,9,'hitam')).join('');
+  else h += [90,160,230,300,370].map((x,i)=>taruh('pohon',x,215+(i%2)*25,110)).join('') + taruh('angin',650,150,170) + taruh('padi',800,275,100) + taruh('padi',880,285,100) + [[150,390],[330,405],[720,395]].map(p=>taruh('ikan',p[0],p[1],60)).join('');
+  return h;
+}
+function petaHasil(){ return laut(1000,440) + daratan(['hijau','tua','hijau']); }
+
+/* Setiap adegan bisa punya beberapa "lapis" (tombol pilihan di atas gambar) */
+const ADEGAN = [
+[{n:'Geografis',latar:petaLetak,titik:[S('Benua Asia','globe',330,45,'Di sebelah utara Indonesia terdapat Benua Asia.'),S('Benua Australia','globe',800,392,'Di sebelah tenggara Indonesia terdapat Benua Australia.'),S('Samudra Hindia','air',150,300,'Samudra Hindia berada di sebelah barat dan selatan Indonesia.'),S('Samudra Pasifik','air',830,45,'Samudra Pasifik berada di sebelah timur laut Indonesia.')]},
+ {n:'Astronomis',latar:petaLetak,titik:[S('6° LU','peta',500,Y(6),'Batas paling utara wilayah Indonesia sekitar 6 derajat Lintang Utara.'),S('11° LS','peta',500,Y(-11)-10,'Batas paling selatan sekitar 11 derajat Lintang Selatan.',24),S('95° BT','peta',X(95),230,'Batas paling barat sekitar 95 derajat Bujur Timur.'),S('141° BT','peta',X(141),230,'Batas paling timur sekitar 141 derajat Bujur Timur.')]},
+ {n:'Zona Waktu',latar:petaLetak,titik:[S('WIB','matahari',X(105),Y(-1),'Waktu Indonesia Barat (UTC+7): Sumatra, Jawa, Kalimantan Barat, dan Kalimantan Tengah.'),S('WITA','matahari',X(119),Y(-4),'Waktu Indonesia Tengah (UTC+8): Kalimantan Timur, Selatan, dan Utara, Sulawesi, Bali, dan Nusa Tenggara. Satu jam lebih cepat dari WIB.'),S('WIT','matahari',X(136),Y(-4),'Waktu Indonesia Timur (UTC+9): Maluku dan Papua. Dua jam lebih cepat dari WIB.')]}],
+[{n:'Maritim dan Agraris',latar:pemandanganMaritimAgraris,titik:[S('Nelayan','kapal',110,200,'Nelayan menangkap ikan dengan kapal. Ini pekerjaan khas negara maritim.',42),S('Ikan Laut','ikan',310,300,'Laut Indonesia menghasilkan tuna, tongkol, udang, dan banyak hasil laut lain.',38),S('Garam','garam',170,375,'Garam dibuat dari air laut yang diuapkan sinar matahari, misalnya di Madura.',34),S('Sawah','padi',600,265,'Padi ditanam di sawah. Beras adalah makanan pokok sebagian besar penduduk.',38),S('Perkebunan','sawit',800,330,'Kebun sawit, kopi, teh, dan karet adalah contoh usaha agraris.',38),S('Gunung Api','gunung',890,190,'Abu gunung api lama-kelamaan membuat tanah subur.',34)]}],
+[{n:'Persebaran Flora',latar:petaZona,titik:[S('Rafflesia','rafflesia',X(102),Y(-3),'ASIATIS. Rafflesia arnoldii ditemukan di Sumatra, terutama Bengkulu. Bunganya sangat besar.'),S('Hutan Meranti','pohon',X(113.5),Y(0),'ASIATIS. Kalimantan memiliki hutan hujan tropis lebat dengan pohon meranti.'),S('Eboni','pohon',X(120.5),Y(-2),'PERALIHAN. Eboni atau kayu hitam adalah tumbuhan khas Sulawesi.'),S('Cendana','pohon',X(123),Y(-9.5),'PERALIHAN. Cendana yang harum tumbuh di Nusa Tenggara Timur.'),S('Anggrek Papua','anggrek',X(133),Y(-2),'AUSTRALIS. Papua kaya akan jenis anggrek hutan.'),S('Matoa','pohon',X(139),Y(-5),'AUSTRALIS. Matoa adalah pohon buah khas Papua.')]}],
+[{n:'Persebaran Fauna',latar:petaGaris,titik:[S('Gajah Sumatra','gajah',X(101),Y(0),'ASIATIS. Hewan menyusui besar yang hidup di hutan Sumatra, di barat Garis Wallace.'),S('Badak Jawa','anoa',X(106),Y(-7),'ASIATIS. Badak bercula satu yang dilindungi di Taman Nasional Ujung Kulon.'),S('Anoa','anoa',X(121.5),Y(-2),'PERALIHAN. Anoa mirip kerbau kecil dan hanya hidup di Sulawesi.'),S('Komodo','komodo',X(120),Y(-8.6),'PERALIHAN. Kadal raksasa di Pulau Komodo, Rinca, dan sekitarnya.'),S('Cenderawasih','cenderawasih',X(136),Y(-3),'AUSTRALIS. Burung surga dari Papua dengan bulu yang sangat indah.')]}],
+[{n:'Hayati dan Nonhayati',latar:pemandanganAlam,titik:[S('Hutan','pohon',520,220,'HAYATI. Pohon adalah makhluk hidup yang menghasilkan kayu, buah, dan oksigen.',38),S('Padi','padi',130,285,'HAYATI. Padi berasal dari tumbuhan.',34),S('Ikan','ikan',830,295,'HAYATI. Ikan adalah hewan, sumber protein.',38),S('Air','air',690,240,'NONHAYATI. Air bukan makhluk hidup, tetapi sangat dibutuhkan.',32),S('Tanah','tanah',350,355,'NONHAYATI. Tanah menjadi tempat tumbuhan hidup.',34),S('Emas','emas',560,400,'NONHAYATI. Emas adalah barang tambang, salah satunya dari Papua.',34),S('Batu Bara','batu',850,400,'NONHAYATI. Batu bara ditambang dari dalam bumi, banyak di Kalimantan.',34)]}],
+[{n:'Dapat Diperbarui',latar:pemandanganAlam,titik:[S('Matahari','matahari',660,70,'Energi matahari tersedia terus dan bisa diubah menjadi listrik.',38),S('Angin','angin',860,140,'Angin memutar kincir sehingga menghasilkan listrik.',40),S('Air','air',800,295,'Air terus berputar lewat daur air, tetapi harus dijaga tetap bersih.',34),S('Hutan','pohon',520,230,'Pohon bisa ditanam kembali. Tebang satu, tanam gantinya.',38)]},
+ {n:'Tidak Dapat Diperbarui',latar:pemandanganAlam,titik:[S('Minyak Bumi','minyak',180,370,'Terbentuk selama jutaan tahun. Bahan bensin dan solar.',38),S('Gas Alam','gas',390,370,'Dipakai untuk memasak dan pembangkit listrik. Persediaannya terbatas.',38),S('Batu Bara','batu',610,385,'Bahan bakar pembangkit listrik yang bisa habis.',38),S('Nikel','nikel',830,385,'Logam untuk baja tahan karat dan baterai. Banyak di Sulawesi.',38)]}],
+[{n:'🌳 Dikelola Bijak',latar:()=>pemandanganLingkungan(false),titik:[S('Hutan Lestari','pohon',230,130,'Tebang pilih dan reboisasi menjaga hutan. Akar pohon menahan air dan tanah.',38),S('Energi Bersih','angin',650,300,'Energi angin, air, dan matahari mengurangi asap.',38),S('Air Bersih','ikan',480,390,'Sungai bebas sampah membuat ikan hidup dan air bisa dimanfaatkan.',34),S('Daur Ulang','daur',850,180,'Reduce, Reuse, Recycle: kurangi, pakai ulang, daur ulang.',38)]},
+ {n:'🏭 Dieksploitasi',latar:()=>pemandanganLingkungan(true),titik:[S('Hutan Gundul','tunggul',230,135,'Penebangan liar menyebabkan banjir, longsor, dan hewan kehilangan rumah.',38),S('Asap Pabrik','pabrik',500,120,'Asap tanpa penyaringan mencemari udara dan mengganggu pernapasan.',38),S('Sungai Kotor','ikan',520,385,'Limbah dan sampah membuat ikan mati dan menimbulkan penyakit.',34),S('Lubang Tambang','tambang',870,180,'Bekas tambang yang dibiarkan merusak tanah. Perlu direklamasi.',38)]}],
+[{n:'Peta Kekayaan Alam',latar:petaHasil,titik:[S('Sumatra','minyak',X(101.5),Y(0),'Minyak bumi (Riau), batu bara (Sumatra Selatan), timah (Bangka Belitung), sawit, karet, dan kopi.'),S('Jawa','padi',X(110),Y(-7.3),'Padi, tebu, teh, kayu jati, serta minyak bumi di Cepu.'),S('Kalimantan','batu',X(114),Y(0),'Batu bara, minyak, gas, kayu hutan, dan sawit.'),S('Sulawesi','nikel',X(121),Y(-2.5),'Nikel (Sorowako dan Morowali), aspal di Pulau Buton, kakao, dan hasil laut.'),S('Bali & Nusa','ikan',X(118),Y(-8.8),'Hasil laut, garam, rumput laut, ternak, dan cendana.'),S('Maluku','pohon',X(128.5),Y(-3),'Rempah pala dan cengkih, serta ikan laut yang melimpah.'),S('Papua','emas',X(137),Y(-4),'Emas dan tembaga (Mimika), gas alam (Teluk Bintuni), sagu, dan kayu.')]}]
+];
+/* ===================== DATA TOPIK DAN MATERI ===================== */
+const TOPIK = [
+{judul:'Membaca Peta serta Letak Geografis dan Astronomis Indonesia', ik:'peta',
+ kasus:'Ayu di Jakarta menelepon neneknya di Jayapura pukul 19.00. Nenek berkata, "Wah, di sini sudah pukul 21.00, Nenek mau tidur."',
+ tanya:[['Mengapa jam di Jakarta dan Jayapura berbeda?','Wilayah Indonesia sangat panjang dari barat ke timur (95° BT sampai 141° BT). Karena itu ada tiga zona waktu. WIT lebih cepat 2 jam daripada WIB.'],['Bagaimana cara mengetahui letak suatu tempat tanpa pergi ke sana?','Dengan peta. Kita membaca judul, legenda, skala, arah mata angin, serta garis lintang dan bujur.']],
+ poin:[['Membaca peta','Judul = isi peta. Legenda = arti simbol. Skala = perbandingan jarak. Mata angin = arah.'],['Letak geografis','Di antara Benua Asia dan Australia, serta di antara Samudra Hindia dan Pasifik. Jalur ini ramai untuk perdagangan.'],['Letak astronomis','6° LU–11° LS dan 95° BT–141° BT. Dilalui khatulistiwa sehingga beriklim tropis.']],
+ flip:[['peta','Garis lintang','Garis khayal mendatar (barat–timur). Menentukan iklim.'],['globe','Garis bujur','Garis khayal tegak (utara–selatan). Menentukan perbedaan waktu.'],['matahari','Iklim tropis','Ada musim hujan dan kemarau, matahari bersinar sepanjang tahun.']]},
+{judul:'Indonesia sebagai Negara Maritim dan Negara Agraris', ik:'kapal',
+ kasus:'Keluarga Dimas tinggal di pesisir dan menjadi nelayan. Keluarga Sari tinggal di lereng gunung dan menanam sayur.',
+ tanya:[['Mengapa pekerjaan kedua keluarga itu berbeda?','Karena kondisi alam tempat tinggalnya berbeda. Pesisir dekat laut, sedangkan lereng gunung bertanah subur dan sejuk.'],['Apakah kedua keluarga saling membutuhkan?','Ya. Nelayan membutuhkan sayur dan beras, petani membutuhkan ikan dan garam.']],
+ poin:[['Maritim','Lautnya lebih luas daripada daratan, dengan lebih dari 17.000 pulau. Laut menghubungkan antarpulau.'],['Agraris','Banyak penduduk bekerja di bidang pertanian karena tanah subur, hujan cukup, dan matahari bersinar.'],['Deklarasi Djuanda','Pada 13 Desember 1957 ditegaskan bahwa laut di antara pulau adalah bagian wilayah Indonesia.']],
+ flip:[['ikan','Hasil maritim','Ikan, udang, rumput laut, garam, dan mutiara.'],['padi','Hasil agraris','Padi, jagung, kopi, teh, tebu, dan rempah.'],['kapal','Peran laut','Jalur angkutan, sumber pangan, wisata, dan pemersatu bangsa.']]},
+{judul:'Persebaran Flora: Asiatis, Peralihan, dan Australis', ik:'rafflesia',
+ kasus:'Raka berlibur ke Sumatra dan melihat hutan lebat dengan bunga raksasa. Di Nusa Tenggara Timur ia melihat padang rumput yang luas dan kering.',
+ tanya:[['Mengapa tumbuhan di dua daerah itu berbeda?','Curah hujan, suhu, tanah, dan sejarah daratannya berbeda. Sumatra lebih basah, sedangkan Nusa Tenggara lebih kering.'],['Apakah semua tumbuhan bisa hidup di mana saja?','Tidak. Setiap tumbuhan membutuhkan lingkungan yang sesuai.']],
+ poin:[['Asiatis (barat)','Sumatra, Jawa, Kalimantan, Bali. Banyak hutan hujan: meranti, rotan, jati, rafflesia.'],['Peralihan (tengah)','Sulawesi, Nusa Tenggara, Maluku. Contoh: eboni, cendana, cengkih, pala.'],['Australis (timur)','Papua dan pulau sekitarnya. Contoh: matoa, sagu, anggrek Papua, eukaliptus.']],
+ flip:[['pohon','Flora endemik','Tumbuhan yang secara alami hanya ada di daerah tertentu.'],['rafflesia','Puspa langka','Rafflesia arnoldii harus dilindungi: jangan dipetik atau diinjak.'],['anggrek','Puspa pesona','Anggrek bulan adalah salah satu bunga nasional Indonesia.']]},
+{judul:'Persebaran Fauna: Garis Wallace dan Garis Weber', ik:'komodo',
+ kasus:'Bali dan Lombok hanya dipisahkan selat yang sempit. Namun, peneliti Alfred Russel Wallace menemukan banyak jenis hewan di keduanya berbeda.',
+ tanya:[['Mengapa pulau yang berdekatan bisa memiliki hewan berbeda?','Selat di antara keduanya dalam. Saat permukaan laut turun pada zaman es, daratan keduanya tetap terpisah sehingga banyak hewan tidak bisa menyeberang.'],['Menurutmu, hewan Papua lebih mirip hewan benua mana?','Australia, karena Papua dahulu pernah tersambung dengan daratan Australia.']],
+ poin:[['Garis Wallace','Melalui Selat Lombok dan Selat Makassar. Membatasi fauna Asiatis dan Peralihan.'],['Garis Weber','Di bagian timur. Pada peta SD digunakan sebagai batas Peralihan dan Australis.'],['Tiga kelompok','Asiatis: gajah, harimau, orang utan. Peralihan: komodo, anoa, babirusa, maleo. Australis: cenderawasih, kasuari, kanguru pohon.']],
+ flip:[['gajah','Ciri Asiatis','Banyak hewan menyusui besar dan berbagai jenis kera.'],['anoa','Ciri Peralihan','Banyak hewan unik yang tidak ada di tempat lain.'],['cenderawasih','Ciri Australis','Burung berbulu indah dan hewan berkantung.']]},
+{judul:'Sumber Daya Alam Hayati dan Nonhayati di Indonesia', ik:'emas',
+ kasus:'Sarapan Beni: nasi, telur, dan ikan, disajikan di piring tanah liat, dimasak dengan air dan gas.',
+ tanya:[['Mana yang berasal dari makhluk hidup?','Nasi (padi), telur (ayam), dan ikan. Itulah sumber daya alam hayati.'],['Bagaimana dengan air, tanah liat, dan gas?','Ketiganya digolongkan sumber daya alam nonhayati.']],
+ poin:[['Sumber daya alam','Semua kekayaan dari alam yang dapat dimanfaatkan manusia.'],['Hayati','Berasal dari makhluk hidup: tumbuhan, hewan, dan jasad renik.'],['Nonhayati','Berasal dari benda tak hidup: air, tanah, udara, sinar matahari, barang tambang.']],
+ flip:[['pohon','Hayati dari tumbuhan','Beras, kayu, kapas, rotan, obat herbal.'],['ikan','Hayati dari hewan','Daging, susu, telur, ikan, wol, sutra.'],['batu','Nonhayati','Batu bara, emas, nikel, timah, air, dan tanah.']]},
+{judul:'Sumber Daya Alam yang Dapat dan Tidak Dapat Diperbarui', ik:'daur',
+ kasus:'Pak Amir menanam pohon sengon baru setelah panen. Sementara itu, sebuah tambang ditutup karena batu baranya habis.',
+ tanya:[['Mengapa pohon bisa diadakan lagi, tetapi batu bara tidak?','Pohon dapat tumbuh dalam beberapa tahun. Batu bara terbentuk selama jutaan tahun.'],['Apa yang terjadi jika semua orang boros bensin?','Minyak bumi makin cepat habis, harga naik, dan udara makin kotor.']],
+ poin:[['Dapat diperbarui','Tersedia terus atau bisa pulih: matahari, angin, air, tumbuhan, hewan.'],['Tidak dapat diperbarui','Bisa habis: minyak bumi, gas alam, batu bara, emas, nikel, timah.'],['Tetap harus dijaga','Yang dapat diperbarui pun bisa rusak atau punah jika dipakai berlebihan.']],
+ flip:[['matahari','Energi alternatif','Matahari, angin, air, dan panas bumi.'],['minyak','Bahan bakar fosil','Terbentuk dari sisa makhluk hidup purba selama jutaan tahun.'],['daur','Logam','Tidak dapat diperbarui, tetapi banyak yang bisa didaur ulang.']]},
+{judul:'Pemanfaatan SDA secara Bijak dan Dampaknya bagi Lingkungan', ik:'pohon',
+ kasus:'Hutan di bukit dekat desa ditebang habis untuk dijual kayunya. Saat musim hujan, desa dilanda banjir dan tanah longsor.',
+ tanya:[['Apa hubungan penebangan hutan dengan banjir?','Akar pohon membantu menyerap air dan menahan tanah. Tanpa pohon, air langsung mengalir ke bawah membawa tanah.'],['Apa yang bisa dilakukan warga?','Menanam kembali, menerapkan tebang pilih, membuat terasering, dan melarang penebangan liar.']],
+ poin:[['Bijak','Mengambil secukupnya, memulihkan, dan memikirkan generasi mendatang.'],['Dampak buruk','Banjir, longsor, pencemaran, abrasi, dan hewan kehilangan habitat.'],['Aksiku','Hemat air dan listrik, bawa botol minum, pilah sampah, tanam pohon.']],
+ flip:[['pohon','Hutan','Tebang pilih, reboisasi, dan tidak membakar lahan.'],['ikan','Laut','Jangan pakai bom atau racun. Jaga terumbu karang dan bakau.'],['tanah','Tanah','Terasering, pupuk kompos, dan pergiliran tanaman.']]},
+{judul:'Proyek Peta Kekayaan Alam dan Asesmen Sumatif Bab 6', ik:'globe',
+ kasus:'Kelompokmu diminta membuat peta kekayaan alam Indonesia untuk dipajang di kelas, lengkap dengan simbol dan pesan menjaga alam.',
+ tanya:[['Apa saja yang harus ada di petamu?','Judul, gambar pulau, simbol kekayaan alam, legenda, arah mata angin, dan ajakan menjaga alam.'],['Dari mana kamu memperoleh data yang dapat dipercaya?','Dari buku pelajaran, atlas, situs resmi pemerintah, atau bertanya kepada guru.']],
+ poin:[['Langkah 1','Pilih satu pulau, lalu klik peta untuk mengumpulkan data kekayaannya.'],['Langkah 2','Gambar peta, buat simbol, dan susun legenda.'],['Langkah 3','Tulis satu cara menjaga kekayaan tersebut, lalu presentasikan.']],
+ flip:[['peta','Legenda','Daftar arti simbol, misalnya ikan = hasil laut.'],['globe','Ringkasan letak','6° LU–11° LS, 95° BT–141° BT; dua benua dan dua samudra.'],['daur','Janji pelestari','"Aku menggunakan kekayaan alam secukupnya dan ikut menjaganya."']],
+ proyek:true}
+];
+/* ===================== PENYIMPANAN ===================== */
+const KUNCI = 'srl_ipas5_bab6';
+let memori = { aktif:'', siswa:{} };
+function muat(){ try{ const d = JSON.parse(localStorage.getItem(KUNCI)); if(d && d.siswa) memori = d; }catch(e){} }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify(memori)); }catch(e){} }
+function data(){
+  const k = 'n_' + memori.aktif.toLowerCase();
+  if(!memori.siswa[k]) memori.siswa[k] = { nilai:{}, tahap:{}, kuis:{}, tulis:{} };
+  return memori.siswa[k];
+}
+
+/* ===================== UTIL ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const acak = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function toast(icon, judul){ if(window.Swal) Swal.fire({ toast:true, position:'top', icon, title:judul, showConfirmButton:false, timer:1400 }); }
+function konfeti(){ if(!window.confetti) return; confetti({ particleCount:160, spread:90, origin:{y:.6} }); setTimeout(()=>confetti({ particleCount:90, spread:120, origin:{y:.4} }), 350); }
+
+/* ===================== LOGIN DAN NAVIGASI ===================== */
+let topikAktif = 0, tab = 0, lapis = 0;
+function masuk(){
+  const nama = $('inputNama').value.trim().replace(/\s+/g,' ').slice(0,30);
+  if(nama.length < 2){
+    if(window.Swal) Swal.fire({ icon:'info', title:'Tulis namamu dulu', text:'Minimal 2 huruf ya.', confirmButtonColor:'#047857' });
+    else alert('Tulis namamu dulu, minimal 2 huruf.');
+    return;
+  }
+  memori.aktif = nama; data().nama = data().nama || nama; simpan(); keBeranda();
+}
+function keluar(){
+  memori.aktif = ''; simpan(); $('isi').innerHTML = '';
+  $('halAplikasi').classList.add('sembunyi'); $('halLogin').classList.remove('sembunyi');
+  $('inputNama').value = ''; window.scrollTo(0,0);
+}
+function layarAplikasi(){
+  $('halLogin').classList.add('sembunyi'); $('halAplikasi').classList.remove('sembunyi');
+  $('namaAtas').textContent = memori.aktif;
+}
+function keBeranda(){
+  layarAplikasi(); $('tombolKembali').classList.add('sembunyi');
+  const d = data();
+  const sudah = TOPIK.map((t,i)=>d.nilai[i]).filter(v=>v!==undefined);
+  const rata = sudah.length ? Math.round(sudah.reduce((a,b)=>a+b,0)/sudah.length) : 0;
+  const lencana = v => v===undefined ? '<span class="lencana belum">Belum</span>' : `<span class="lencana ${v>=75?'lulus':'ulang'}">${v}</span>`;
+  $('isi').innerHTML = `
+    <section class="sapaan">
+      <div><p style="font-weight:800">Halo,</p><h1>${esc(memori.aktif)}! 👋</h1><p>Ayo jelajahi kekayaan negeri kita.</p></div>
+      <div class="statistik"><div><b>${sudah.length}/8</b><span>Dikerjakan</span></div><div><b>${sudah.filter(v=>v>=75).length}</b><span>Tuntas (≥75)</span></div><div><b>${rata}</b><span>Rata-rata</span></div></div>
+    </section>
+    <section class="kartu"><h2 class="judul-bagian">📊 Rekap Nilai Tertinggi</h2><div class="rekap">${TOPIK.map((t,i)=>`<button type="button" class="baris-rekap" onclick="bukaTopik(${i})"><span>${i+1}. ${t.judul}</span>${lencana(d.nilai[i])}</button>`).join('')}</div></section>
+    <h2 class="judul-bagian">📚 Pilih Topik</h2>
+    <section class="daftar-topik">${TOPIK.map((t,i)=>`<button type="button" class="kartu kartu-topik" onclick="bukaTopik(${i})">${ikon(t.ik)}<span class="label-topik">TOPIK ${i+1}</span><span class="nama">${t.judul}</span><span class="status">${d.nilai[i]===undefined?'Mulai belajar →':'Nilai tertinggi: '+d.nilai[i]}</span></button>`).join('')}</section>`;
+  window.scrollTo(0,0);
+}
+function bukaTopik(i){ topikAktif = i; tab = 0; lapis = 0; layarAplikasi(); $('tombolKembali').classList.remove('sembunyi'); gambarTopik(); }
+function keTab(n){ tab = n; gambarTopik(); }
+function gambarTopik(){
+  const t = TOPIK[topikAktif], d = data(), th = d.tahap[topikAktif] || {};
+  const nama = ['Pengetahuan Awal','Materi & Gambar 3D','Kuis 20 Soal'];
+  const selesai = [th.awal, th.materi, d.nilai[topikAktif]!==undefined];
+  $('isi').innerHTML = `
+    <section class="kepala-topik">${ikon(t.ik)}<div><p class="label-topik">TOPIK ${topikAktif+1} dari 8</p><h1>${t.judul}</h1></div></section>
+    <nav class="stepper">${nama.map((n,k)=>`<button type="button" class="${k===tab?'aktif':''}" onclick="keTab(${k})"><span class="nomor">${selesai[k]?'✓':k+1}</span><span>${n}</span></button>`).join('')}</nav>
+    <div id="isiTab"></div>`;
+  [tabAwal, tabMateri, tabKuis][tab](t);
+  window.scrollTo(0,0);
+}
+function tandai(k){ const d = data(); d.tahap[topikAktif] = d.tahap[topikAktif] || {}; d.tahap[topikAktif][k] = true; simpan(); }
+
+/* ===================== TAHAP 1 ===================== */
+function tabAwal(t){
+  const d = data();
+  $('isiTab').innerHTML = `
+    <div class="kartu kasus"><h2 class="judul-bagian">🔎 Studi Kasus</h2><p style="font-size:1.15rem">${esc(t.kasus)}</p></div>
+    <div class="susun">${t.tanya.map((q,i)=>`<div class="kartu"><p style="font-weight:800;font-size:1.1rem">💡 ${esc(q[0])}</p>
+      <textarea class="masukan jarak" rows="3" aria-label="Dugaanku" placeholder="Tulis dugaanmu di sini (tidak dinilai)" oninput="catat('${topikAktif}-${i}',this.value)">${esc(d.tulis[topikAktif+'-'+i]||'')}</textarea>
+      <button type="button" class="tombol hijau jarak" onclick="bukaJawab(${i})">Lihat Pembahasan / Temukan Jawabannya</button>
+      <div id="jawab${i}" class="sorot jarak sembunyi">${esc(q[1])}</div></div>`).join('')}</div>
+    <button type="button" class="tombol emas lebar" onclick="keTab(1)">Lanjut ke Materi →</button>`;
+}
+function catat(k,v){ data().tulis[k] = v.slice(0,500); simpan(); }
+function bukaJawab(i){ $('jawab'+i).classList.remove('sembunyi'); tandai('awal'); }
+
+/* ===================== TAHAP 2 ===================== */
+function tabMateri(t){
+  tandai('materi');
+  $('isiTab').innerHTML = `
+    <div class="susun">${t.poin.map(p=>`<div class="kartu poin"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}</div>
+    <div class="kartu"><h2 class="judul-bagian">👆 Klik ikon pada gambar</h2><div id="adegan"></div></div>
+    <div class="kartu"><h2 class="judul-bagian">🃏 Kartu Bolak-Balik</h2><div class="deret-balik">${t.flip.map(f=>`<button type="button" class="balik" aria-pressed="false" onclick="balik(this)"><span class="dalam"><span class="depan">${ikon(f[0])}${esc(f[1])}<small>Klik untuk membalik</small></span><span class="belakang">${esc(f[2])}</span></span></button>`).join('')}</div></div>
+    ${t.proyek?`<div class="kartu"><h2 class="judul-bagian">📝 Lembar Proyekku</h2>${['Pulau yang kupilih','Kekayaan alamnya','Simbol yang kupakai','Caraku menjaganya'].map((x,i)=>`<label style="font-weight:800;display:block" class="jarak">${x}<input class="masukan" maxlength="200" value="${esc(data().tulis['proyek'+i]||'')}" oninput="catat('proyek${i}',this.value)"></label>`).join('')}<p class="redup-teks jarak">Isian tersimpan otomatis di perangkat ini.</p></div>`:''}
+    <button type="button" class="tombol emas lebar" onclick="keTab(2)">Lanjut ke Kuis →</button>`;
+  gambarAdegan();
+}
+function gambarAdegan(){
+  const semua = ADEGAN[topikAktif], a = semua[lapis];
+  $('adegan').innerHTML = `
+    ${semua.length>1?`<div class="pilah">${semua.map((x,i)=>`<button type="button" class="${i===lapis?'dipilih':''}" aria-pressed="${i===lapis}" onclick="gantiLapis(${i})">${x.n}</button>`).join('')}</div>`:''}
+    <div class="panggung jarak"><div class="bingkai"><svg viewBox="0 0 1000 440" role="group" aria-label="${a.n}">${a.latar()}${a.titik.map(titik).join('')}</svg></div>
+    <div id="infoTitik" class="sorot info-titik" aria-live="polite"><p>👆 Klik salah satu ikon bulat pada gambar.<br><span class="redup-teks">Di HP, gambar bisa digeser ke samping.</span></p></div></div>`;
+  $('adegan').querySelectorAll('.titik').forEach(el=>{
+    el.addEventListener('click', ()=>pilihTitik(el));
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pilihTitik(el); } });
+  });
+}
+function gantiLapis(i){ lapis = i; gambarAdegan(); }
+function pilihTitik(el){
+  $('adegan').querySelectorAll('.titik').forEach(x=>x.classList.remove('dipilih'));
+  el.classList.add('dipilih');
+  const s = ADEGAN[topikAktif][lapis].titik[Number(el.dataset.i)];
+  $('infoTitik').innerHTML = `${ikon(s.ik)}<h3>${esc(s.n)}</h3><p>${esc(s.t)}</p>`;
+}
+function balik(el){ el.setAttribute('aria-pressed', el.classList.toggle('terbuka')); }
+
+/* ===================== TAHAP 3: KUIS ===================== */
+function kuisBaru(i){
+  data().kuis[i] = { no:0, benar:0, selesai:false, soal: acak(BANK[i]).map(q=>({ t:q[0], opsi:acak(q.slice(1,5)), kunci:q[1], info:q[5], pilih:null })) };
+  simpan();
+}
+function tabKuis(){
+  if(!data().kuis[topikAktif]) kuisBaru(topikAktif);
+  const k = data().kuis[topikAktif];
+  if(k.selesai) return hasil(k);
+  const s = k.soal[k.no], n = k.soal.length, sudah = s.pilih !== null, tepat = s.pilih === s.kunci;
+  const opsi = s.opsi.map((o,i)=>{
+    let kelas = '', tanda = 'ABCD'[i];
+    if(sudah){ if(o===s.kunci){ kelas='benar'; tanda+=' ✓'; } else if(o===s.pilih){ kelas='salah'; tanda+=' ✗'; } else kelas='redup'; }
+    return `<button type="button" class="opsi ${kelas}" ${sudah?'disabled':''} onclick="pilih(${i})"><span class="huruf">${tanda}</span><span>${esc(o)}</span></button>`;
+  }).join('');
+  $('isiTab').innerHTML = `<div class="kartu">
+    <div class="baris-atas"><span>Soal ${k.no+1} dari ${n}</span><span>Benar: ${k.benar}</span></div>
+    <div class="bar"><div style="width:${(k.no+(sudah?1:0))/n*100}%"></div></div>
+    <p class="soal">${esc(s.t)}</p><div class="kisi-opsi">${opsi}</div>
+    ${sudah?`<div class="umpan ${tepat?'benar':'salah'}" role="status"><b>${tepat?'🎉 Benar!':'🤔 Belum tepat.'}</b>${tepat?'':` Jawaban benar: <b>${esc(s.kunci)}</b>`}<p>${esc(s.info)}</p></div>
+    <button type="button" id="tombolLanjut" class="tombol hijau lebar jarak" onclick="lanjut()">${k.no+1<n?'Soal Berikutnya →':'Lihat Hasil Nilai 🏁'}</button>`:''}</div>`;
+}
+function pilih(i){
+  const k = data().kuis[topikAktif], s = k.soal[k.no];
+  if(s.pilih !== null) return;
+  s.pilih = s.opsi[i];
+  const tepat = s.pilih === s.kunci;
+  if(tepat) k.benar++;
+  simpan(); tabKuis(); toast(tepat?'success':'error', tepat?'Benar!':'Belum tepat');
+  const b = $('tombolLanjut'); if(b) b.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+function lanjut(){
+  const d = data(), k = d.kuis[topikAktif];
+  if(k.soal[k.no].pilih === null) return;
+  if(k.no + 1 < k.soal.length){ k.no++; simpan(); tabKuis(); window.scrollTo(0,0); return; }
+  k.selesai = true;
+  const skor = Math.round(k.benar / k.soal.length * 100);
+  if(d.nilai[topikAktif] === undefined || skor > d.nilai[topikAktif]) d.nilai[topikAktif] = skor;
+  simpan(); gambarTopik();
+  if(skor >= 75) konfeti();
+  if(window.Swal) Swal.fire({ icon: skor>=75?'success':'info', title: skor>=75?'Hebat!':'Tetap semangat!', text:'Nilaimu '+skor, confirmButtonText:'Oke', confirmButtonColor:'#047857' });
+}
+function hasil(k){
+  const n = k.soal.length, skor = Math.round(k.benar/n*100);
+  $('isiTab').innerHTML = `<div class="kartu tengah">
+    <p class="label-topik">HASIL KUIS</p><div class="skor ${skor>=75?'lulus':''}">${skor}</div>
+    <p style="font-size:1.15rem">Benar <b style="color:#15803d">${k.benar}</b> • Salah <b style="color:#b91c1c">${n-k.benar}</b></p>
+    <p class="jarak">${skor>=75?'🌟 Kamu sudah tuntas. Pertahankan!':'💪 Pelajari lagi materinya, lalu coba ulang.'}</p>
+    <p class="redup-teks">Nilai tertinggi: ${data().nilai[topikAktif]}</p>
+    <div class="deret-tombol"><button type="button" class="tombol emas" onclick="ulangi()">🔁 Ulangi Kuis</button><button type="button" class="tombol hijau" onclick="keBeranda()">Kembali ke Daftar Topik</button></div></div>`;
+}
+function ulangi(){ kuisBaru(topikAktif); gambarTopik(); }
+
+/* ===================== MULAI ===================== */
+siapkanDefs(); gambarHero(); muat();
+try{ localStorage.setItem('srl_tes','1'); localStorage.removeItem('srl_tes'); }catch(e){ $('peringatan').classList.remove('sembunyi'); }
+$('logoAtas').src = $('logoLogin').src;
+$('inputNama').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); masuk(); } });
+</script>
+</body>
+</html>
